@@ -1,4 +1,6 @@
 package com.example.walletless.data.repository
 
-class LoyaltyCardRepositoryImpl {
+import com.example.walletless.domain.LoyaltyCardRepository
+
+class LoyaltyCardRepositoryImpl : LoyaltyCardRepository {
 }

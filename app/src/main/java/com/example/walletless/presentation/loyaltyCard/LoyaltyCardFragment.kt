@@ -1,4 +1,8 @@
 package com.example.walletless.presentation.loyaltyCard
 
-class LoyaltyCardFragment {
+import androidx.fragment.app.Fragment
+import dagger.hilt.android.AndroidEntryPoint
+
+@AndroidEntryPoint
+class LoyaltyCardFragment : Fragment() {
 }
