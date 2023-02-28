@@ -8,6 +8,8 @@ import com.example.walletless.data.repository.LoyaltyCardRepositoryImpl
 import com.example.walletless.data.repository.ScannedLoyaltyCardRepositoryImpl
 import com.example.walletless.domain.LoyaltyCardRepository
 import com.example.walletless.domain.ScannedLoyaltyCardRepository
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.firestore.FirebaseFirestore
 import dagger.Module
 import dagger.Provides
@@ -21,8 +23,10 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideLoyaltyCardsRepository() : LoyaltyCardRepository{
-        return LoyaltyCardRepositoryImpl()
+    fun provideLoyaltyCardsRepository(
+        loyaltyCardRemoteDataSource: LoyaltyCardRemoteDataSource
+    ) : LoyaltyCardRepository{
+        return LoyaltyCardRepositoryImpl(loyaltyCardRemoteDataSource)
     }
 
     @Provides
@@ -34,9 +38,9 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideLoyaltyCardsRemoteDataSource(
-        fireStore: FirebaseFirestore
+        firebaseDB: DatabaseReference
     ) : LoyaltyCardRemoteDataSource{
-        return LoyaltyCardRemoteDataSourceImpl(fireStore = fireStore)
+        return LoyaltyCardRemoteDataSourceImpl(firebaseDB = firebaseDB)
     }
 
     @Provides
@@ -44,5 +48,4 @@ object RepositoryModule {
     fun provideLoyaltyCardsLocalDataSource() : LoyaltyCardLocalDataSource{
         return LoyaltyCardLocalDataSourceImpl()
     }
-
 }
