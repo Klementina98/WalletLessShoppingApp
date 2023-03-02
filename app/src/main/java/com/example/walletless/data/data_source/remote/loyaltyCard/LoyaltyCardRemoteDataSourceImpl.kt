@@ -5,29 +5,46 @@ import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.ValueEventListener
-import java.lang.Exception
+import com.google.firebase.firestore.ktx.firestore
+import com.google.firebase.ktx.Firebase
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+
 
 class LoyaltyCardRemoteDataSourceImpl(
     val firebaseDB: DatabaseReference
 ) : LoyaltyCardRemoteDataSource {
-    override suspend fun getLoyaltyCards() {
-        firebaseDB.addValueEventListener(object : ValueEventListener {
-            override fun onDataChange(snapshot: DataSnapshot) {
-                //whenEver there is a change data this method will be called
-                try {
-                    val allCards: List<LoyaltyCardDTO> = snapshot.children.map { dataSnapshot ->
-                        dataSnapshot.getValue(LoyaltyCardDTO::class.java)!!
-                    }
-                    println("Something is happening")
+    override fun getLoyaltyCards(): Flow<List<LoyaltyCardDTO>> = callbackFlow {
 
+        // This listener will be called whenever there is a change in data
+        val listener = object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                try {
+                    // Convert the snapshot to a list of LoyaltyCardDTO objects
+                    val allCards: List<LoyaltyCardDTO> = snapshot.children.mapNotNull { dataSnapshot ->
+                        dataSnapshot.getValue(LoyaltyCardDTO::class.java)
+                    }
+                    // Send the latest list of cards to the flow
+                    trySend(allCards).isSuccess
                 } catch (e: Exception) {
-                    println(e.message)
+                    // If there is an error, emit an error to the flow
+                    channel.close(e)
                 }
             }
 
             override fun onCancelled(error: DatabaseError) {
-                Log.e("Cancelled", "onCancelled: ${error.toException()}")
+                // If the listener is cancelled, emit an error to the flow
+                channel.close(error.toException())
             }
-        })
+        }
+
+        // Add the listener to the Firebase reference
+        firebaseDB.addValueEventListener(listener)
+
+        // Remove the listener when the flow is cancelled
+        awaitClose {
+            firebaseDB.removeEventListener(listener)
+        }
     }
 }

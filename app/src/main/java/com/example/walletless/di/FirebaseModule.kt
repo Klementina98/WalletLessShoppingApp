@@ -12,11 +12,6 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 @Module
 object FirebaseModule {
-
-    fun provideFireStoreInstance(): FirebaseFirestore{
-        return FirebaseFirestore.getInstance()
-    }
-
     @Singleton
     @Provides
     fun provideFirebaseDataBaseInstance() : DatabaseReference{

@@ -17,17 +17,18 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LoyaltyCardViewModel @Inject constructor(
-    val repository: LoyaltyCardRepository
+    private val loyaltyCardRepository: LoyaltyCardRepository
 ) : ViewModel() {
 
-    private val _loyaltyCardsState = MutableLiveData<List<LoyaltyCard>>()
-    val loyaltyCardsState : LiveData<List<LoyaltyCard>> = _loyaltyCardsState
+    private val _loyaltyCards = MutableLiveData<List<LoyaltyCardDTO>>()
+    val loyaltyCards: LiveData<List<LoyaltyCardDTO>> = _loyaltyCards
 
-    init {
+    fun loadLoyaltyCards() {
         viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                repository.getCards()
-            }
+            loyaltyCardRepository.getCards() //we are collecting the emitted data here?
+                .collect { cards ->
+                    _loyaltyCards.value = cards
+                }
         }
     }
 

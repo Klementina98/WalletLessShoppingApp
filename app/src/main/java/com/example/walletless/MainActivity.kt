@@ -23,9 +23,10 @@ class MainActivity : ComponentActivity() {
     private val viewModel: LoyaltyCardViewModel by viewModels()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        viewModel.loyaltyCardsState.observe(this) { _ ->
+        viewModel.loadLoyaltyCards() // Call the function to start collecting the flow
+        viewModel.loyaltyCards.observe(this) { loyaltyCards ->
             // update UI with the latest loyalty cards data
-            println("update UI with the latest loyalty cards data")
+            println("We have the loyalty cards. Size: "+ loyaltyCards.size)
         }
         setContent {
             WalletLessTheme {
