@@ -7,24 +7,27 @@ import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.walletless.R
+import com.example.walletless.domain.LoyaltyCard
 
 
 @OptIn(ExperimentalMaterialApi::class)
-@Preview
+//@Preview
 @Composable
-fun LoyaltyCardItem(){
+fun LoyaltyCardItem(loyaltyCard: LoyaltyCard){
     Card(modifier = Modifier
         .fillMaxWidth(),
     shape = RoundedCornerShape(corner = CornerSize(8.dp)),
         onClick = {
         }
     ) {
+        Text(text = loyaltyCard.name)
         Image(modifier = Modifier
             .fillMaxSize(),
             painter = painterResource(id = R.drawable.zalando_card),

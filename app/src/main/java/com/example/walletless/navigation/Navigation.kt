@@ -8,12 +8,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.walletless.presentation.loyaltyCard.LoyaltyCardViewModel
+import com.example.walletless.presentation.loyaltyCard.components.LoyaltyCardList
 import com.example.walletless.presentation.loyaltyCard.components.LoyaltyCardsTestNav
 import com.example.walletless.presentation.scannedLoyaltyCard.components.ScannedLoyaltyCardsTestNav
 import com.example.walletless.presentation.settings.components.SettingsTestNav
 
 @Composable
-fun Navigation(navController: NavHostController) {
+fun Navigation(navController: NavHostController, loyaltyCardViewModel: LoyaltyCardViewModel) {
     NavHost(
         navController = navController,
         startDestination = Screen.ScannedLoyaltyCardsScreen.route
@@ -33,7 +35,7 @@ fun Navigation(navController: NavHostController) {
         }
         composable(
             route = Screen.LoyaltyCardsScreen.route) {
-            LoyaltyCardsTestNav()
+            LoyaltyCardList(viewModel = loyaltyCardViewModel)
         }
         composable(route = Screen.SettingsScreen.route) {
             SettingsTestNav()

@@ -19,7 +19,7 @@ class LoyaltyCardViewModel @Inject constructor(
     private val _loyaltyCards = MutableLiveData<List<LoyaltyCard>>()
     val loyaltyCards: LiveData<List<LoyaltyCard>> = _loyaltyCards
 
-    fun loadLoyaltyCards() {
+    init {
         viewModelScope.launch {
             loyaltyCardRepository.getCards() //we are collecting the emitted data here
                 .collect { cards ->
@@ -27,5 +27,4 @@ class LoyaltyCardViewModel @Inject constructor(
                 }
         }
     }
-
 }

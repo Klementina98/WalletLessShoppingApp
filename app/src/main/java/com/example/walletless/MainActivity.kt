@@ -21,15 +21,11 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
-    private val viewModel: LoyaltyCardViewModel by viewModels()
+    private val loyaltyCardViewModel: LoyaltyCardViewModel by viewModels()
     @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        viewModel.loadLoyaltyCards() // Call the function to start collecting the flow
-        viewModel.loyaltyCards.observe(this) { loyaltyCards ->
-            // update UI with the latest loyalty cards data
-            println("We have the loyalty cards. Size: " + loyaltyCards.size)
-        }
+//        loyaltyCardViewModel.loadLoyaltyCards() // Call the function to start collecting the flow, or do the thing in the init() in viewModel
         setContent {
             WalletLessTheme {
                 val navController = rememberNavController()
@@ -60,7 +56,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 ) {
-                    Navigation(navController = navController)
+                    Navigation(navController = navController, loyaltyCardViewModel = loyaltyCardViewModel)
                 }
             }
         }
