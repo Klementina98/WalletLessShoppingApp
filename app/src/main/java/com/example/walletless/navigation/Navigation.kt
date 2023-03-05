@@ -1,6 +1,8 @@
 package com.example.walletless.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -11,8 +13,7 @@ import com.example.walletless.presentation.scannedLoyaltyCard.components.Scanned
 import com.example.walletless.presentation.settings.components.SettingsTestNav
 
 @Composable
-fun Navigation() {
-    val navController = rememberNavController()
+fun Navigation(navController: NavHostController) {
     NavHost(
         navController = navController,
         startDestination = Screen.ScannedLoyaltyCardsScreen.route

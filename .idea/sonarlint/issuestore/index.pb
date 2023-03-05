@@ -61,16 +61,10 @@ Rapp/src/main/java/com/example/walletless/presentation/settings/SettingsFragment
 `app/src/main/java/com/example/walletless/presentation/scannedLoyaltyCard/ScannedCardViewModel.kt,c/8/c87de01f016aa9656710dc2c53ef59731d3e4a54
 à
 Xapp/src/main/java/com/example/walletless/presentation/loyaltyCard/LoyaltyCardFragment.kt,0/9/09948c8a9ed0c6d39e393eb3c4660f1a218a80e3
-é
-^app/src/main/java/com/example/walletless/data/data_source/remote/loyaltyCard/LoyaltyCardDTO.kt,a/6/a6760d2a634f47c945e550473842454f893605d9
 ã
 [app/src/main/java/com/example/walletless/data/data_source/remote/loyaltyCard/LocationDTO.kt,0/b/0bf1cb2005e8c8305515d1f049f3346ef671a011
 ã
 [app/src/main/java/com/example/walletless/presentation/settings/components/SettingsScreen.kt,a/c/acbabbb776696540f9fa7e7d6d5d98677231965a
-è
-_app/src/main/java/com/example/walletless/presentation/loyaltyCard/components/LoyaltyCardItem.kt,4/b/4befeb4ce0503a1651c74d3e8e30488b350a7c39
-ê
-`app/src/main/java/com/example/walletless/presentation/loyaltyCard/components/LoyaltyCardsList.kt,a/2/a255d7cf29e07f5c88eeff4064702f97630cb284
 °
 qapp/src/main/java/com/example/walletless/presentation/scannedLoyaltyCard/components/ScannedLoyaltyCardsTestNav.kt,6/f/6fabf7cdb64dc4b6bdf9191523d826e87b447af5
 ñ
