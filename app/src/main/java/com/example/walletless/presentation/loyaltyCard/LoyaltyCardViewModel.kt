@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.walletless.data.data_source.remote.loyaltyCard.LoyaltyCardDTO
+import com.example.walletless.domain.LoyaltyCard
 import com.example.walletless.domain.LoyaltyCardRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -15,8 +16,8 @@ class LoyaltyCardViewModel @Inject constructor(
     private val loyaltyCardRepository: LoyaltyCardRepository
 ) : ViewModel() {
 
-    private val _loyaltyCards = MutableLiveData<List<LoyaltyCardDTO>>()
-    val loyaltyCards: LiveData<List<LoyaltyCardDTO>> = _loyaltyCards
+    private val _loyaltyCards = MutableLiveData<List<LoyaltyCard>>()
+    val loyaltyCards: LiveData<List<LoyaltyCard>> = _loyaltyCards
 
     fun loadLoyaltyCards() {
         viewModelScope.launch {

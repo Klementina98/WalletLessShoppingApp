@@ -1,4 +1,9 @@
 package com.example.walletless.domain
 
-class LoyaltyCard {
+data class LoyaltyCard(
+    val id: String = "",
+    val name: String = "",
+    val locations: List<Location> = emptyList()
+) {
+
 }

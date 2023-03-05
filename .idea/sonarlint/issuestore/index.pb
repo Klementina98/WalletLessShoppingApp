@@ -51,8 +51,6 @@ Oapp/src/main/java/com/example/walletless/domain/ScannedLoyaltyCardRepository.kt
 mapp/src/main/java/com/example/walletless/data/data_source/local/loyaltyCard/LoyaltyCardLocalDataSourceImpl.kt,7/5/75a7062a059e5db385bd9e658a0891f94a98b9c6
 q
 Aapp/src/main/java/com/example/walletless/WalletLessApplication.kt,0/c/0cb2997f0a4a728f374a6272941077ca682de33b
-n
->app/src/main/java/com/example/walletless/domain/LoayltyCard.kt,7/e/7e74e735fc20833cc36210ea9bc08b613fd47904
 è
 _app/src/main/java/com/example/walletless/presentation/scannedLoyaltyCard/ScannedCardFragment.kt,a/f/afae3d0ea2f347e810f61586cb1ec858004651d3
 Ç
@@ -61,8 +59,6 @@ Rapp/src/main/java/com/example/walletless/presentation/settings/SettingsFragment
 `app/src/main/java/com/example/walletless/presentation/scannedLoyaltyCard/ScannedCardViewModel.kt,c/8/c87de01f016aa9656710dc2c53ef59731d3e4a54
 à
 Xapp/src/main/java/com/example/walletless/presentation/loyaltyCard/LoyaltyCardFragment.kt,0/9/09948c8a9ed0c6d39e393eb3c4660f1a218a80e3
-ã
-[app/src/main/java/com/example/walletless/data/data_source/remote/loyaltyCard/LocationDTO.kt,0/b/0bf1cb2005e8c8305515d1f049f3346ef671a011
 ã
 [app/src/main/java/com/example/walletless/presentation/settings/components/SettingsScreen.kt,a/c/acbabbb776696540f9fa7e7d6d5d98677231965a
 °
