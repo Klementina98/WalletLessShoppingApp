@@ -6,17 +6,16 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.example.walletless.domain.LoyaltyCard
+import androidx.navigation.NavController
 import com.example.walletless.presentation.loyaltyCard.LoyaltyCardViewModel
 
 @Composable
-fun LoyaltyCardList(viewModel: LoyaltyCardViewModel){
+fun LoyaltyCardList(navController: NavController, viewModel: LoyaltyCardViewModel){
     val allLoyaltyCards = viewModel.loyaltyCards.value ?: emptyList()
     LazyColumn(modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center){
-
         itemsIndexed(allLoyaltyCards){_, item ->
-            LoyaltyCardItem(item)
+            LoyaltyCardItem(navController, item)
         }
     }
 }

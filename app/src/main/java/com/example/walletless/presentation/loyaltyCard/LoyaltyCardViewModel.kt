@@ -4,7 +4,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.walletless.data.data_source.remote.loyaltyCard.LoyaltyCardDTO
 import com.example.walletless.domain.LoyaltyCard
 import com.example.walletless.domain.LoyaltyCardRepository
 import dagger.hilt.android.lifecycle.HiltViewModel

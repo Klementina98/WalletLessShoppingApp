@@ -6,6 +6,7 @@ sealed class Screen(
     object ScannedLoyaltyCardsScreen : Screen(route = "home")
     object LoyaltyCardsScreen : Screen(route = "merchants")
     object SettingsScreen : Screen (route = "settings")
+    object CameraScan : Screen (route = "camera")
 
     fun withArgs(vararg args: String) : String{
         return buildString {

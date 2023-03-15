@@ -11,27 +11,25 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.walletless.R
 import com.example.walletless.domain.LoyaltyCard
-
+import com.example.walletless.navigation.Screen
 
 @OptIn(ExperimentalMaterialApi::class)
-//@Preview
 @Composable
-fun LoyaltyCardItem(loyaltyCard: LoyaltyCard){
+fun LoyaltyCardItem(navController: NavController, loyaltyCard: LoyaltyCard){
     Card(modifier = Modifier
         .fillMaxWidth(),
     shape = RoundedCornerShape(corner = CornerSize(8.dp)),
-        onClick = {
-        }
+        //TODO: KGJ - you need to pass the cardID while navigating
+        onClick = { navController.navigate("${Screen.CameraScan.route}/${loyaltyCard.id}") }
     ) {
         Text(text = loyaltyCard.name)
         Image(modifier = Modifier
             .fillMaxSize(),
             painter = painterResource(id = R.drawable.zalando_card),
             contentDescription = "Loyalty Card Url")
-        
     }
 }
