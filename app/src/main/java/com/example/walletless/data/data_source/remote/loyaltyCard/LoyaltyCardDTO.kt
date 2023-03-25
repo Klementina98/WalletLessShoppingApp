@@ -5,15 +5,17 @@ import com.example.walletless.domain.LoyaltyCard
 data class LoyaltyCardDTO (
     val id: String = "",
     val name: String = "",
+    val imageUrl: String = "",
     val locations: List<LocationDTO> = emptyList()) {
 
-    constructor() : this("", "", emptyList())
+    constructor() : this("", "","", emptyList())
 }
 
 fun LoyaltyCardDTO.toDomainModel(): LoyaltyCard{
     return LoyaltyCard(
         id = id,
         name = name,
+        imageUrl = imageUrl,
         locations = locations.map { it.toDomainModel() }
     )
 }

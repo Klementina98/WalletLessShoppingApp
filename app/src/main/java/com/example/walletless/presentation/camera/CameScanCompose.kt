@@ -32,8 +32,11 @@ import androidx.core.content.ContextCompat
 import com.example.walletless.ui.theme.CodeAnalyzer
 
 @Composable
-fun CameraScan(callBack: (String) -> Unit){
-    var code = remember {
+fun CameraScan(navigateToDashboard: () -> Unit, onCompleteScan: (String, String) -> Unit){
+    var codeText = remember {
+        mutableStateOf("")
+    }
+    var formatType = remember {
         mutableStateOf("")
     }
     val context = LocalContext.current
@@ -81,11 +84,12 @@ fun CameraScan(callBack: (String) -> Unit){
                         .build()
                     imageAnalysis.setAnalyzer(
                         ContextCompat.getMainExecutor(context),
-                        CodeAnalyzer { result ->
-                            code.value = result
+                        CodeAnalyzer { code, format ->
                             //create a function in the VM to pass this result
-
-                            callBack(result)
+                            codeText.value = code
+                            formatType.value = format
+                            onCompleteScan(code, format)
+                            navigateToDashboard()
                         }
                     )
                     try {
@@ -105,7 +109,7 @@ fun CameraScan(callBack: (String) -> Unit){
                     .height(200.dp)
             )
             Text(
-                text = code.value,
+                text = codeText.value + " " + formatType.value,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier

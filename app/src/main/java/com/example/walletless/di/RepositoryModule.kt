@@ -1,7 +1,10 @@
 package com.example.walletless.di
 
+import com.example.walletless.data.data_source.local.LoyaltyCardsDao
 import com.example.walletless.data.data_source.local.loyaltyCard.LoyaltyCardLocalDataSource
 import com.example.walletless.data.data_source.local.loyaltyCard.LoyaltyCardLocalDataSourceImpl
+import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedLoyaltyCardLocalDataSource
+import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedLoyaltyCardLocalDataSourceImpl
 import com.example.walletless.data.data_source.remote.loyaltyCard.LoyaltyCardRemoteDataSource
 import com.example.walletless.data.data_source.remote.loyaltyCard.LoyaltyCardRemoteDataSourceImpl
 import com.example.walletless.data.repository.LoyaltyCardRepositoryImpl
@@ -20,6 +23,11 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 @Module
 object RepositoryModule {
+    @Provides
+    @Singleton
+    fun provideScannedLoyaltyCardLocalDataSource(loyaltyCardsDao: LoyaltyCardsDao): ScannedLoyaltyCardLocalDataSource {
+        return ScannedLoyaltyCardLocalDataSourceImpl(loyaltyCardsDao)
+    }
 
     @Provides
     @Singleton
@@ -31,8 +39,8 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideScannedLoyaltyCardsRepository() : ScannedLoyaltyCardRepository{
-        return ScannedLoyaltyCardRepositoryImpl()
+    fun provideScannedLoyaltyCardsRepository(localDataSource: ScannedLoyaltyCardLocalDataSource) : ScannedLoyaltyCardRepository{
+        return ScannedLoyaltyCardRepositoryImpl(localDataSource)
     }
 
     @Provides

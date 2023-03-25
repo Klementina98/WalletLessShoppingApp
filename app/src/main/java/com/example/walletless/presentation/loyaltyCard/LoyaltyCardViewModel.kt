@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.walletless.domain.LoyaltyCard
 import com.example.walletless.domain.LoyaltyCardRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -25,5 +26,18 @@ class LoyaltyCardViewModel @Inject constructor(
                     _loyaltyCards.value = cards
                 }
         }
+    }
+
+    fun getLoyaltyCardById(cardId: String): LiveData<LoyaltyCard> {
+        val liveData = MutableLiveData<LoyaltyCard>()
+
+        viewModelScope.launch {
+            loyaltyCardRepository.getLoyaltyCardById(cardId)
+                .collect { loyaltyCard ->
+                    liveData.value = loyaltyCard
+                }
+        }
+
+        return liveData
     }
 }

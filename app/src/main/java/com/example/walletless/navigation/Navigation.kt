@@ -1,5 +1,7 @@
 package com.example.walletless.navigation
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -9,11 +11,13 @@ import androidx.navigation.navArgument
 import com.example.walletless.presentation.camera.CameraScan
 import com.example.walletless.presentation.loyaltyCard.LoyaltyCardViewModel
 import com.example.walletless.presentation.loyaltyCard.components.LoyaltyCardList
+import com.example.walletless.presentation.scannedLoyaltyCard.ScannedCardViewModel
 import com.example.walletless.presentation.scannedLoyaltyCard.components.ScannedLoyaltyCardsScreenTest
 import com.example.walletless.presentation.settings.components.SettingsTestNav
 
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
-fun Navigation(navController: NavHostController, loyaltyCardViewModel: LoyaltyCardViewModel) {
+fun Navigation(navController: NavHostController, scannedLoyaltyCardViewModel: ScannedCardViewModel, loyaltyCardViewModel: LoyaltyCardViewModel) {
     NavHost(
         navController = navController,
         startDestination = Screen.ScannedLoyaltyCardsScreen.route
@@ -47,13 +51,14 @@ fun Navigation(navController: NavHostController, loyaltyCardViewModel: LoyaltyCa
                     defaultValue = ""
                 }
             )) { entry ->
-            val loyaltyCardId = entry.arguments?.getString("loyaltyCardId")
-            CameraScan() {
-                // the result together with the id, send to VM function
-
-                println(it)
-                println("LOYALTY_CARD_ID + $loyaltyCardId")
+            val cardId =  entry.arguments?.getString("loyaltyCardId") ?: ""
+            val navigateToDashboard = {
+                navController.navigate(Screen.ScannedLoyaltyCardsScreen.route)
             }
+            val saveCard: (code: String, format: String) -> Unit =  { code, format ->
+                scannedLoyaltyCardViewModel.saveScannedCard(cardId, code, format)
+            }
+            CameraScan(navigateToDashboard, saveCard)
         }
     }
 }

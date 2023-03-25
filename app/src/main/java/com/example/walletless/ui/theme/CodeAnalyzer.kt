@@ -16,8 +16,8 @@ import kotlinx.coroutines.withContext
 import java.nio.ByteBuffer
 
 class CodeAnalyzer(
-    private val onQrCodeScanned: (String) -> Unit
-): ImageAnalysis.Analyzer {
+    private val onScanned: (String, String) -> Unit,
+) : ImageAnalysis.Analyzer {
 
     private val supportedImageFormats = listOf(
         ImageFormat.YUV_420_888,
@@ -28,7 +28,7 @@ class CodeAnalyzer(
     private val scope = CoroutineScope(Dispatchers.Default)
 
     override fun analyze(image: ImageProxy) {
-        if(image.format in supportedImageFormats) {
+        if (image.format in supportedImageFormats) {
             val bytes = image.planes.first().buffer.toByteArray()
             val source = PlanarYUVLuminanceSource(
                 bytes,
@@ -47,15 +47,21 @@ class CodeAnalyzer(
                         setHints(
                             mapOf(
                                 DecodeHintType.POSSIBLE_FORMATS to arrayListOf(
-                                    BarcodeFormat.QR_CODE
+                                    BarcodeFormat.CODE_128,
+                                    BarcodeFormat.QR_CODE,
+                                    BarcodeFormat.CODE_39,
+                                    BarcodeFormat.AZTEC,
+                                    BarcodeFormat.EAN_13,
+                                    BarcodeFormat.EAN_8
                                 )
                             )
                         )
                     }.decode(binaryBmp)
                     withContext(Dispatchers.Main) {
-                        onQrCodeScanned(result.text)
+                        onScanned(result.text, result.barcodeFormat.name)
+                        image.close()
                     }
-                } catch(e: Exception) {
+                } catch (e: Exception) {
                     e.printStackTrace()
                 } finally {
                     image.close()

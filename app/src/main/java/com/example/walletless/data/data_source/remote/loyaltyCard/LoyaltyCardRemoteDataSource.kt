@@ -5,4 +5,5 @@ import kotlinx.coroutines.flow.Flow
 interface LoyaltyCardRemoteDataSource {
     fun getLoyaltyCards(): Flow<List<LoyaltyCardDTO>>
 
+    fun getLoyaltyCardById(cardId: String): Flow<LoyaltyCardDTO?>
 }

@@ -1,6 +1,5 @@
 package com.example.walletless.data.repository
 
-import com.example.walletless.data.data_source.remote.loyaltyCard.LoyaltyCardDTO
 import com.example.walletless.data.data_source.remote.loyaltyCard.LoyaltyCardRemoteDataSource
 import com.example.walletless.data.data_source.remote.loyaltyCard.toDomainModel
 import com.example.walletless.domain.LoyaltyCard
@@ -14,5 +13,9 @@ class LoyaltyCardRepositoryImpl @Inject constructor(
 ) : LoyaltyCardRepository {
     override fun getCards(): Flow<List<LoyaltyCard>> {
         return loyaltyCardRemoteDataSource.getLoyaltyCards().map { it.map { it.toDomainModel() } }
+    }
+
+    override fun getLoyaltyCardById(cardId: String): Flow<LoyaltyCard> {
+        return loyaltyCardRemoteDataSource.getLoyaltyCardById(cardId).map { it!!.toDomainModel() }
     }
 }
