@@ -19,7 +19,7 @@ class ScannedCardViewModel @Inject constructor(
 ) : ViewModel() {
 
     private val _scannedLoyaltyCards = MutableLiveData<List<ScannedCardWithLocationsDomain>>()
-    val scannedLoyaltyCards: LiveData<List<ScannedCardWithLocationsDomain>> = _scannedLoyaltyCards
+    var scannedLoyaltyCards: LiveData<List<ScannedCardWithLocationsDomain>> = _scannedLoyaltyCards
 
     private val _loyaltyCard = MutableLiveData<LoyaltyCard>()
     val loyaltyCard: LiveData<LoyaltyCard> = _loyaltyCard
@@ -53,6 +53,11 @@ class ScannedCardViewModel @Inject constructor(
                     )
                     saveLoyaltyCardWithLocations(scannedCard)
                 }
+        }
+    }
+    fun deleteScannedCard(card: ScannedCardWithLocationsDomain) {
+        viewModelScope.launch {
+            scannedCardsRepository.deleteScannedCardWithLocations(card)
         }
     }
 }

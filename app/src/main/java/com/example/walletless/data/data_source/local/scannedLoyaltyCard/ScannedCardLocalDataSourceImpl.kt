@@ -1,8 +1,10 @@
 package com.example.walletless.data.data_source.local.scannedLoyaltyCard
 
 import com.example.walletless.data.data_source.local.ScannedCardsDao
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class ScannedCardLocalDataSourceImpl @Inject constructor(
@@ -20,4 +22,15 @@ class ScannedCardLocalDataSourceImpl @Inject constructor(
         return scannedCardsDao.getLoyaltyCardsWithLocations()
             .distinctUntilChanged() // optional - emits only distinct lists
     }
+
+    override suspend fun deleteScannedCardWithLocations(scannedCardWithLocations: ScannedCardWithLocations) {
+        withContext(Dispatchers.IO) {
+            scannedCardsDao.deleteScannedCardWithLocations(scannedCardWithLocations.scannedCardEntity)
+            scannedCardWithLocations.locations.forEach { location ->
+                scannedCardsDao.deleteLocation(location)
+
+            }
+        }
+    }
+
 }

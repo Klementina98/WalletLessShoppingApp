@@ -23,4 +23,7 @@ class ScannedCardRepositoryImpl @Inject constructor(
             }
         }
     }
+    override suspend fun deleteScannedCardWithLocations(scannedCardWithLocationsDomain: ScannedCardWithLocationsDomain) {
+        localDataSource.deleteScannedCardWithLocations(scannedCardWithLocationsDomain.toScannedCardWithLocations())
+    }
 }
