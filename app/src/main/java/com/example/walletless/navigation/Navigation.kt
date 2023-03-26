@@ -12,6 +12,7 @@ import com.example.walletless.presentation.camera.CameraScan
 import com.example.walletless.presentation.loyaltyCard.LoyaltyCardViewModel
 import com.example.walletless.presentation.loyaltyCard.components.LoyaltyCardList
 import com.example.walletless.presentation.scannedLoyaltyCard.ScannedCardViewModel
+import com.example.walletless.presentation.scannedLoyaltyCard.components.ScannedCardsList
 import com.example.walletless.presentation.scannedLoyaltyCard.components.ScannedLoyaltyCardsScreenTest
 import com.example.walletless.presentation.settings.components.SettingsTestNav
 
@@ -23,17 +24,9 @@ fun Navigation(navController: NavHostController, scannedLoyaltyCardViewModel: Sc
         startDestination = Screen.ScannedLoyaltyCardsScreen.route
     ) {
         composable(
-            route = Screen.ScannedLoyaltyCardsScreen.route, // + "/{test}/{test2}"
-            arguments = listOf(
-                navArgument("test") {
-                    type = NavType.StringType
-                    defaultValue = "Test"
-                }
-            )
-        ) { entry ->
-            //if you wan to pass that argument "test" to have it ScannedLoyaltyCardsScreen
-            var argumentTest = entry.arguments?.getString("name")
-            ScannedLoyaltyCardsScreenTest()
+            route = Screen.ScannedLoyaltyCardsScreen.route,
+        ) {
+            ScannedCardsList(viewModel = scannedLoyaltyCardViewModel)
         }
         composable(
             route = Screen.LoyaltyCardsScreen.route

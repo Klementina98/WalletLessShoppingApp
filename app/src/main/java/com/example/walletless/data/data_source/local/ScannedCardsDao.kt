@@ -6,12 +6,12 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import com.example.walletless.data.data_source.local.scannedLoyaltyCard.LocationEntity
-import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedLoyaltyCardWithLocations
+import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedCardWithLocations
 import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedCardEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface LoyaltyCardsDao {
+interface ScannedCardsDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(card: ScannedCardEntity)
@@ -24,10 +24,10 @@ interface LoyaltyCardsDao {
 
     @Transaction
     @Query("SELECT * FROM scanned_loyalty_cards where name =:loyaltyCardName")
-    suspend fun getLoyaltyCardWithLocation(loyaltyCardName: String): List<ScannedLoyaltyCardWithLocations>
+    suspend fun getLoyaltyCardWithLocation(loyaltyCardName: String): List<ScannedCardWithLocations>
 
     @Transaction
     @Query("SELECT * FROM scanned_loyalty_cards")
-    fun getLoyaltyCardsWithLocations(): Flow<List<ScannedLoyaltyCardWithLocations>>
+    fun getLoyaltyCardsWithLocations(): Flow<List<ScannedCardWithLocations>>
 
 }

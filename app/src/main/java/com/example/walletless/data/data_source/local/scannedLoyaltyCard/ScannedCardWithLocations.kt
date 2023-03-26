@@ -2,9 +2,9 @@ package com.example.walletless.data.data_source.local.scannedLoyaltyCard
 
 import androidx.room.Embedded
 import androidx.room.Relation
-import com.example.walletless.domain.LoyaltyCardWithLocationsDomain
+import com.example.walletless.domain.ScannedCardWithLocationsDomain
 
-data class ScannedLoyaltyCardWithLocations(
+data class ScannedCardWithLocations(
     @Embedded val scannedCardEntity: ScannedCardEntity,
     @Relation(
         parentColumn = "cardId",
@@ -13,8 +13,8 @@ data class ScannedLoyaltyCardWithLocations(
     val locations: List<LocationEntity>
 )
 
-fun ScannedLoyaltyCardWithLocations.toLoyaltyCardWithLocationsDomain() : LoyaltyCardWithLocationsDomain{
-    return LoyaltyCardWithLocationsDomain(
+fun ScannedCardWithLocations.toLoyaltyCardWithLocationsDomain() : ScannedCardWithLocationsDomain{
+    return ScannedCardWithLocationsDomain(
         cardId = scannedCardEntity.cardId,
         name = scannedCardEntity.name,
         imageUrl = scannedCardEntity.imageUrl,

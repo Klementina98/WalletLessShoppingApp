@@ -2,7 +2,7 @@ package com.example.walletless.di
 
 import android.content.Context
 import androidx.room.Room
-import com.example.walletless.data.data_source.local.LoyaltyCardsDao
+import com.example.walletless.data.data_source.local.ScannedCardsDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -15,7 +15,7 @@ class DatabaseModule{
 
     @Singleton
     @Provides
-    fun provideLoyaltyCardsDao(walletLessDatabase: WalletLessDatabase) : LoyaltyCardsDao =
+    fun provideLoyaltyCardsDao(walletLessDatabase: WalletLessDatabase) : ScannedCardsDao =
         walletLessDatabase.loyaltyCardsDao()
 
 

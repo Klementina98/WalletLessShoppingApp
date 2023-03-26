@@ -1,19 +1,17 @@
 package com.example.walletless.di
 
-import com.example.walletless.data.data_source.local.LoyaltyCardsDao
+import com.example.walletless.data.data_source.local.ScannedCardsDao
 import com.example.walletless.data.data_source.local.loyaltyCard.LoyaltyCardLocalDataSource
 import com.example.walletless.data.data_source.local.loyaltyCard.LoyaltyCardLocalDataSourceImpl
-import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedLoyaltyCardLocalDataSource
-import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedLoyaltyCardLocalDataSourceImpl
+import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedCardLocalDataSource
+import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedCardLocalDataSourceImpl
 import com.example.walletless.data.data_source.remote.loyaltyCard.LoyaltyCardRemoteDataSource
 import com.example.walletless.data.data_source.remote.loyaltyCard.LoyaltyCardRemoteDataSourceImpl
 import com.example.walletless.data.repository.LoyaltyCardRepositoryImpl
-import com.example.walletless.data.repository.ScannedLoyaltyCardRepositoryImpl
+import com.example.walletless.data.repository.ScannedCardRepositoryImpl
 import com.example.walletless.domain.LoyaltyCardRepository
-import com.example.walletless.domain.ScannedLoyaltyCardRepository
+import com.example.walletless.domain.ScannedCardRepository
 import com.google.firebase.database.DatabaseReference
-import com.google.firebase.database.FirebaseDatabase
-import com.google.firebase.firestore.FirebaseFirestore
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,8 +23,8 @@ import javax.inject.Singleton
 object RepositoryModule {
     @Provides
     @Singleton
-    fun provideScannedLoyaltyCardLocalDataSource(loyaltyCardsDao: LoyaltyCardsDao): ScannedLoyaltyCardLocalDataSource {
-        return ScannedLoyaltyCardLocalDataSourceImpl(loyaltyCardsDao)
+    fun provideScannedLoyaltyCardLocalDataSource(scannedCardsDao: ScannedCardsDao): ScannedCardLocalDataSource {
+        return ScannedCardLocalDataSourceImpl(scannedCardsDao)
     }
 
     @Provides
@@ -39,8 +37,8 @@ object RepositoryModule {
 
     @Provides
     @Singleton
-    fun provideScannedLoyaltyCardsRepository(localDataSource: ScannedLoyaltyCardLocalDataSource) : ScannedLoyaltyCardRepository{
-        return ScannedLoyaltyCardRepositoryImpl(localDataSource)
+    fun provideScannedLoyaltyCardsRepository(localDataSource: ScannedCardLocalDataSource) : ScannedCardRepository{
+        return ScannedCardRepositoryImpl(localDataSource)
     }
 
     @Provides

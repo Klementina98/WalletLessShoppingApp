@@ -1,10 +1,9 @@
 package com.example.walletless.domain
 
-import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedLoyaltyCardWithLocations
+import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedCardWithLocations
 import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedCardEntity
 
-
-data class LoyaltyCardWithLocationsDomain(
+data class ScannedCardWithLocationsDomain(
     val cardId: String,
     val name: String,
     var imageUrl: String,
@@ -13,8 +12,8 @@ data class LoyaltyCardWithLocationsDomain(
     var typeOfCode: String,
 )
 
-fun LoyaltyCardWithLocationsDomain.toLoyaltyCardWithLocations(): ScannedLoyaltyCardWithLocations {
-    return ScannedLoyaltyCardWithLocations(
+fun ScannedCardWithLocationsDomain.toScannedCardWithLocations(): ScannedCardWithLocations {
+    return ScannedCardWithLocations(
         scannedCardEntity = ScannedCardEntity(cardId = cardId, name = name, imageUrl = imageUrl, scannedCode = scannedCode, typeOfCode = typeOfCode),
         locations = locations.map {
             it.toLocationEntity(cardId)
