@@ -1,5 +1,6 @@
 package com.example.walletless.presentation.scannedLoyaltyCard.components
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,23 +14,35 @@ import androidx.compose.material.Divider
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Icon
 import androidx.compose.material.SwipeToDismiss
+import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.rememberDismissState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.walletless.presentation.scannedLoyaltyCard.ScannedCardViewModel
 
+@SuppressLint("StateFlowValueCalledInComposition")
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun ScannedCardsList(viewModel: ScannedCardViewModel){
-    val allScannedCards = viewModel.scannedLoyaltyCards.value ?: emptyList()
-    LazyColumn(modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.Center){
-        itemsIndexed(allScannedCards){ index, item ->
+fun ScannedCardsList(viewModel: ScannedCardViewModel) {
+    val allScannedCards by viewModel.scannedLoyaltyCards.collectAsState()
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.Top
+    ) {
+
+        itemsIndexed(
+            items = allScannedCards,
+            key = { index, item -> item.hashCode() }
+        ) { index, item ->
             val state = rememberDismissState(
                 confirmStateChange = {
                     if (it == DismissValue.DismissedToStart) {
@@ -41,10 +54,10 @@ fun ScannedCardsList(viewModel: ScannedCardViewModel){
             SwipeToDismiss(
                 state = state,
                 background = {
-                    val color=when(state.dismissDirection){
+                    val color = when (state.dismissDirection) {
                         DismissDirection.StartToEnd -> Color.Transparent
                         DismissDirection.EndToStart -> Color.Red
-                        null -> Color.Transparent
+                        null -> Color.Magenta
                     }
 
                     Box(
@@ -55,17 +68,16 @@ fun ScannedCardsList(viewModel: ScannedCardViewModel){
                     ) {
                         Icon(
                             imageVector = Icons.Default.Delete,
-                            contentDescription = null,
-                            tint=Color.White,
+                            contentDescription = "Delete",
+                            tint = Color.Gray,
                             modifier = Modifier.align(Alignment.CenterEnd)
                         )
                     }
-
                 },
                 dismissContent = {
                     ScannedCardItem(item)
                 },
-                directions=setOf(DismissDirection.EndToStart)
+                directions = setOf(DismissDirection.EndToStart),
             )
             Divider()
         }

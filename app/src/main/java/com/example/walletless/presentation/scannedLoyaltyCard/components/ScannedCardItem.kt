@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
@@ -34,26 +35,16 @@ fun ScannedCardItem(scannedCardWithLocationsDomain: ScannedCardWithLocationsDoma
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(corner = CornerSize(8.dp)),
+        elevation = 8.dp,
         onClick = {
             // Set the state variable to show the dialog
             showDialog.value = true
         }
     ) {
-        ListItem(
-            text = { Text(text = "") },
-            trailing = {
-                Icon(
-                    imageVector = Icons.Outlined.KeyboardArrowLeft,
-                    contentDescription = null
-                )
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(MaterialTheme.colors.surface)
-        )
         GlideImage(
             model = scannedCardWithLocationsDomain.imageUrl,
             contentDescription = "",
+            contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxWidth()
         )
     }

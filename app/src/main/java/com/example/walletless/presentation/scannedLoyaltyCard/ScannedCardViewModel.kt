@@ -9,6 +9,8 @@ import com.example.walletless.domain.LoyaltyCardRepository
 import com.example.walletless.domain.ScannedCardRepository
 import com.example.walletless.domain.ScannedCardWithLocationsDomain
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -18,19 +20,23 @@ class ScannedCardViewModel @Inject constructor(
     private val loyaltyCardsRepository: LoyaltyCardRepository,
 ) : ViewModel() {
 
-    private val _scannedLoyaltyCards = MutableLiveData<List<ScannedCardWithLocationsDomain>>()
-    var scannedLoyaltyCards: LiveData<List<ScannedCardWithLocationsDomain>> = _scannedLoyaltyCards
+    private val _scannedLoyaltyCards = MutableStateFlow(emptyList<ScannedCardWithLocationsDomain>())
+    val scannedLoyaltyCards: StateFlow<List<ScannedCardWithLocationsDomain>> = _scannedLoyaltyCards
 
     private val _loyaltyCard = MutableLiveData<LoyaltyCard>()
     val loyaltyCard: LiveData<LoyaltyCard> = _loyaltyCard
 
     init {
         viewModelScope.launch {
-            scannedCardsRepository.getScannedCardsWithLocations()
-                .collect { scannedLoyaltyCards ->
-                    _scannedLoyaltyCards.value = scannedLoyaltyCards
-                }
+            getAllScannedLoyaltyCards()
         }
+    }
+
+    private suspend fun getAllScannedLoyaltyCards(){
+        scannedCardsRepository.getScannedCardsWithLocations()
+            .collect { scannedLoyaltyCards ->
+                _scannedLoyaltyCards.value = scannedLoyaltyCards
+            }
     }
 
     private fun saveLoyaltyCardWithLocations(scannedCardWithLocationsDomain: ScannedCardWithLocationsDomain) {
