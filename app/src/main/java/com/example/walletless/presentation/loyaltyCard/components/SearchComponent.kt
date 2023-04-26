@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.border
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 
 
@@ -26,12 +27,13 @@ fun SearchComponent(
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(8.dp),
     backgroundColor: Color = Color.Transparent,
-    contentColor: Color = Color.White,
     borderColor: Color = Color.Gray,
     borderWidth: Int = 1,
     onSearchClicked: () -> Unit,
     onTextChanged: (String) -> Unit,
-    value: String
+    value: String,
+    textStyle: TextStyle = MaterialTheme.typography.body1.copy(color = Color.Black)
+
 ) {
     Row(
         modifier = modifier
@@ -45,7 +47,7 @@ fun SearchComponent(
             value = value,
             onValueChange = onTextChanged,
             label = { Text("Search") },
-            textStyle = MaterialTheme.typography.body1.copy(color = contentColor),
+            textStyle = textStyle,
             colors = TextFieldDefaults.textFieldColors(
                 backgroundColor = Color.Transparent,
                 focusedIndicatorColor = Color.Transparent,
