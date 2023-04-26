@@ -14,12 +14,10 @@ import androidx.compose.material.Divider
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Icon
 import androidx.compose.material.SwipeToDismiss
-import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.rememberDismissState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -35,7 +33,7 @@ fun ScannedCardsList(viewModel: ScannedCardViewModel) {
     val allScannedCards by viewModel.scannedLoyaltyCards.collectAsState()
 
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().padding(all = 12.dp),
         verticalArrangement = Arrangement.Top
     ) {
 
@@ -57,7 +55,7 @@ fun ScannedCardsList(viewModel: ScannedCardViewModel) {
                     val color = when (state.dismissDirection) {
                         DismissDirection.StartToEnd -> Color.Transparent
                         DismissDirection.EndToStart -> Color.Red
-                        null -> Color.Magenta
+                        null -> Color.Transparent
                     }
 
                     Box(
@@ -79,7 +77,6 @@ fun ScannedCardsList(viewModel: ScannedCardViewModel) {
                 },
                 directions = setOf(DismissDirection.EndToStart),
             )
-            Divider()
         }
     }
 }
