@@ -9,6 +9,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
@@ -17,32 +22,34 @@ import com.example.walletless.presentation.loyaltyCard.LoyaltyCardViewModel
 
 @Composable
 fun LoyaltyCardList(navController: NavController, viewModel: LoyaltyCardViewModel) {
-    val allLoyaltyCards = viewModel.loyaltyCards.value ?: emptyList()
+    val allLoyaltyCards = viewModel.loyaltyCards.collectAsState()
+    var searchText by remember { mutableStateOf("") }
 
     Column {
-
         SearchComponent(
             modifier = Modifier.fillMaxWidth(),
             backgroundColor = Color.White.copy(alpha = 0.1f),
             borderColor = Color.Black,
             borderWidth = 1,
             onSearchClicked = { /* Handle search click */ },
-            onTextChanged = { searchText -> /* Handle text change */ },
-            value = "Search text"
+            onTextChanged = { text -> searchText = text },
+            value = searchText
         )
         Spacer(modifier = Modifier.height(16.dp))
+        val filteredLoyaltyCards = if (searchText.isBlank()) {
+            allLoyaltyCards.value
+        } else {
+            allLoyaltyCards.value.filter { card ->
+                card.name.contains(searchText, ignoreCase = true)
+            }
+        }
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.Top
         ) {
-            itemsIndexed(allLoyaltyCards) { _, item ->
+            itemsIndexed(filteredLoyaltyCards) { _, item ->
                 LoyaltyCardItem(navController, item)
             }
         }
-
     }
-
-
-
-
 }
