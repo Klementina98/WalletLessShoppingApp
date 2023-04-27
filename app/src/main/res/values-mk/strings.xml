@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WalletLess</string>
+    <string name="appName">WalletLess</string>
+    <string name="app_name_title">Име на апликацијата</string>
+    <string name="dashboard">Дома</string>
+    <string name="loyaltyCards">Лојални картици</string>
+    <string name="settings">Прилагодување</string>
+    <string name="confirm">Потврди</string>
+    <string name="cancel">Откажи</string>
+    <string name="scanCards">Започнете со скенирање!</string>
+    <string name="scanCardsDescription">Изгледа дека вашиот паричник е празен!</string>
+    <string name="locationPermission">Дозволата за локација е одбиена</string>
+    <string name="locationPermissionDescription">Картичките нема да се сортираат!</string>
+    <string name="search">Пребарувај</string>
+    <string name="appConfiguration">Прилагодување за апликацијата</string>
+    <string name="macedonian">Македонски</string>
+    <string name="english">Англиски</string>
+    <string name="support">Корисничка подршка</string>
+    <string name="userManual">Упатство за користење</string>
+    <string name="callUs">Јавете ни се</string>
+    <string name="visitUs">Посети не</string>
+    <string name="emailUs">Испратете ни е-пошта</string>
+    <string name="legalPolicy">Правна политика</string>
+    <string name="termsAndConditions">Правила и услови</string>
+    <string name="privacyPolicyTitle">Политика за приватност</string>
+    <string name="aboutTheApp">За апликацијата</string>
+    <string name="version">Верзија</string>
+    <string name="lastUpdate">Последно ажурирање</string>
+    <string name="systemVersion">Системска верзијa</string>
+    <string name="developedBy">Развиена од</string>
+    <string name="allRightsReserved">Сите права се задржани</string>
+    <string name="legalPolicyContactUs">За повеќе правна политика, контактирајте не.</string>
+    <string name="noInternet">Не може да се воспостави врска</string>
+    <string name="canNotScan">Скенираните картички нема да се зачуваат!</string>
+    <string name="mailProviderMissing">Недостасува давател на пошта.</string>
+    <string name="welcomeText">Добредојдовте на WalletLess</string>
+    <string name="login">Најавете се</string>
+    <string name="logout">Одјавете се</string>
+    <string name="email">Е-пошта</string>
+    <string name="password">Лозинка</string>
+    <string name="firstName">Име</string>
+    <string name="lastName">Презиме</string>
+    <string name="register">Регистрирај се</string>
+    <string name="forgotPassword">Заборавена лозинка</string>
+    <string name="resetPassword">Ресетирај лозинка</string>
+    <string name="profile">Профил</string>
+    <string name="language">Јазик</string>
+    <string name="logoutConfirmation">Дали сте сигурни дека сакате да се одјавите?</string>
+    <string name="otherSignInOptions">Други опции за најавување</string>
+    <string name="signInWithGoogle">Најавете се со Google</string>
+    <string name="signInWithApple">Најавете се со Apple</string>
+    <string name="continueToLogin">Продолжи со најавување</string>
+    <string name="resetPasswordHint">Ако е-поштата е поврзана со сметка, ќе добиете инструкции на вашата е-пошта за тоа како да ја ресетирате.</string>
+    <string name="privacyPolicy">Информации собрани при користење на апликацијата Додека ја користиме нашата апликација, со цел да обезбедиме карактеристики на нашата апликација, со ваша претходна дозвола може да собираме: информации во врска со вашата локација за да може да ги сортирате картичките за лојалност, дозвола за користење камера за да може да скенирајте го кодот од картичка за лојалност. Можете да го овозможите или оневозможите пристапот до овие информации во секое време, преку поставките на вашиот уред. Промени на оваа Политика за приватност Можеме да ја ажурираме нашата Политика за приватност од време на време. Ќе ве известиме за какви било промени со објавување на новата Политика за приватност на оваа страница. Ќе ве известиме преку е-пошта и/или истакнато известување за нашата услуга, пред промената да стапи на сила и ќе го ажурираме датумот на последно ажурирање на врвот на оваа Политика за приватност. Ви препорачуваме периодично да ја прегледувате оваа Политика за приватност за какви било промени. Промените на оваа Политика за приватност се ефективни кога ќе бидат објавени на оваа страница. Контактирајте со нас Ако имате какви било прашања во врска со оваа Политика за приватност, можете да не контактирате: преку е-пошта: walletlessapp@gmail.com
+</string>
+</resources>
