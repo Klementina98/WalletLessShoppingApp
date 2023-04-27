@@ -38,7 +38,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.walletless.R
 
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Composable
@@ -46,7 +48,7 @@ fun SettingsTestNav() {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = "Settings") },
+                title = { Text(text = stringResource(id = R.string.settings)) },
                 backgroundColor = MaterialTheme.colors.primary
             )
         },
@@ -77,7 +79,7 @@ fun LanguageGroup() {
         modifier = Modifier.fillMaxWidth()
     ) {
         Text(
-            text = "Language",
+            text = stringResource(id = R.string.language),
             style = MaterialTheme.typography.h5
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -108,13 +110,13 @@ fun LanguageGroup() {
                 selectedLanguage = "English"
                 expanded = false
             }) {
-                Text(text = "English")
+                Text(text = stringResource(id = R.string.english))
             }
             DropdownMenuItem(onClick = {
                 selectedLanguage = "Macedonian"
                 expanded = false
             }) {
-                Text(text = "Macedonian")
+                Text(text = stringResource(id = R.string.macedonian))
             }
         }
     }
@@ -128,7 +130,7 @@ fun PrivatePolicyGroup() {
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.Start
     ) {
-        Text(text = "Private Policy", style = MaterialTheme.typography.h5)
+        Text(text = stringResource(id = R.string.privacyPolicyTitle), style = MaterialTheme.typography.h5)
         Spacer(modifier = Modifier.height(8.dp))
         TextButton(
             onClick = { uriHandler.openUri("https://example.com/privacy-policy") }
@@ -136,7 +138,7 @@ fun PrivatePolicyGroup() {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Info, contentDescription = "Info Icon")
                 Spacer(modifier = Modifier.width(8.dp))
-                Text(text = "View Policy")
+                Text(text = stringResource(id = R.string.termsAndConditions))
             }
         }
     }
@@ -150,16 +152,16 @@ fun UserSupportGroup() {
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.Start
     ) {
-        Text(text = "User Support", style = MaterialTheme.typography.h5)
+        Text(text = stringResource(id = R.string.support), style = MaterialTheme.typography.h5)
         Spacer(modifier = Modifier.height(8.dp))
         IconTextButton(
-            text = "Call Us",
+            text = stringResource(id = R.string.callUs),
             icon = Icons.Default.Phone,
             onClick = { uriHandler.openUri("tel:+123456789") }
         )
         Spacer(modifier = Modifier.height(8.dp))
         IconTextButton(
-            text = "Send us an Email",
+            text = stringResource(id = R.string.emailUs),
             icon = Icons.Default.Email,
             onClick = { uriHandler.openUri("mailto:support@example.com") }
         )
@@ -193,12 +195,12 @@ fun AppInfoGroup() {
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.Start
     ) {
-        Text(text = "For application", style = MaterialTheme.typography.h5)
+        Text(text = stringResource(id = R.string.aboutTheApp), style = MaterialTheme.typography.h5)
         Spacer(modifier = Modifier.height(8.dp))
         Column {
-            SubGroup(title = "Name of application", value ="WalletLess app", icon = Icons.Filled.Home)
-            SubGroup(title = "Version", value = "1.0.0", icon = Icons.Filled.Info)
-            SubGroup(title = "Version date", value = "01.01.2023", icon = Icons.Filled.DateRange)
+            SubGroup(title = stringResource(id = R.string.app_name_title), value = stringResource(id = R.string.appName), icon = Icons.Filled.Home)
+            SubGroup(title = stringResource(id = R.string.version), value = "1.0.0", icon = Icons.Filled.Info)
+            SubGroup(title = stringResource(id = R.string.lastUpdate), value = "01.01.2023", icon = Icons.Filled.DateRange)
         }
     }
 }
