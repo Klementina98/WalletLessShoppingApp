@@ -11,21 +11,21 @@ class ScannedCardLocalDataSourceImpl @Inject constructor(
     private val scannedCardsDao: ScannedCardsDao
 
 ) : ScannedCardLocalDataSource{
-    override suspend fun saveLoyaltyCardWithLocations(scannedCardWithLocations: ScannedCardWithLocations) {
-        scannedCardsDao.insert(scannedCardWithLocations.scannedCardEntity) // save LoyaltyCardEntity
-        scannedCardWithLocations.locations.forEach { location ->
+    override suspend fun saveScannedCard(scannedCard: ScannedCardWithLocations) {
+        scannedCardsDao.insert(scannedCard.scannedCardEntity) // save LoyaltyCardEntity
+        scannedCard.locations.forEach { location ->
             scannedCardsDao.insertLocation(location) // save LocationEntity
         }
     }
 
-    override fun getLoyaltyCardsWithLocations(): Flow<List<ScannedCardWithLocations>> {
-        return scannedCardsDao.getLoyaltyCardsWithLocations()
+    override fun getScannedCards(): Flow<List<ScannedCardWithLocations>> {
+        return scannedCardsDao.getScannedCards()
             .distinctUntilChanged() // optional - emits only distinct lists
     }
 
-    override suspend fun deleteScannedCardWithLocations(scannedCardWithLocations: ScannedCardWithLocations) {
+    override suspend fun deleteScannedCard(scannedCardWithLocations: ScannedCardWithLocations) {
         withContext(Dispatchers.IO) {
-            scannedCardsDao.deleteScannedCardWithLocations(scannedCardWithLocations.scannedCardEntity)
+            scannedCardsDao.deleteScannedCard(scannedCardWithLocations.scannedCardEntity)
             scannedCardWithLocations.locations.forEach { location ->
                 scannedCardsDao.deleteLocation(location)
 

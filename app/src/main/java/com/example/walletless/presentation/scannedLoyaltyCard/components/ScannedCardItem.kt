@@ -1,12 +1,10 @@
 package com.example.walletless.presentation.scannedLoyaltyCard.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
-import androidx.compose.material.Divider
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Surface
 import androidx.compose.runtime.Composable
@@ -19,12 +17,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
 import com.bumptech.glide.integration.compose.GlideImage
-import com.example.walletless.domain.ScannedCardWithLocationsDomain
+import com.example.walletless.domain.ScannedCard
 import com.example.walletless.presentation.camera.CreateQRCode
 
 @OptIn(ExperimentalMaterialApi::class, ExperimentalGlideComposeApi::class)
 @Composable
-fun ScannedCardItem(scannedCardWithLocationsDomain: ScannedCardWithLocationsDomain) {
+fun ScannedCardItem(scannedCard: ScannedCard) {
     // State variable to keep track of whether the dialog is shown or not
     val showDialog = remember { mutableStateOf(false) }
 
@@ -39,7 +37,7 @@ fun ScannedCardItem(scannedCardWithLocationsDomain: ScannedCardWithLocationsDoma
         }
     ) {
         GlideImage(
-            model = scannedCardWithLocationsDomain.imageUrl,
+            model = scannedCard.imageUrl,
             contentDescription = "",
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxWidth()
@@ -53,8 +51,7 @@ fun ScannedCardItem(scannedCardWithLocationsDomain: ScannedCardWithLocationsDoma
                 modifier = Modifier.padding(8.dp)
             ) {
                 CreateQRCode(
-                    scannedCardWithLocationsDomain.scannedCode,
-                    scannedCardWithLocationsDomain.name
+                    scannedCard.scannedCode,
                 )
             }
         }

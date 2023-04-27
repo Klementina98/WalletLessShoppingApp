@@ -1,16 +1,12 @@
 package com.example.walletless.presentation.loyaltyCard
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.walletless.domain.LoyaltyCard
 import com.example.walletless.domain.LoyaltyCardRepository
-import com.example.walletless.domain.ScannedCardWithLocationsDomain
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 

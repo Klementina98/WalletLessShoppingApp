@@ -1,7 +1,6 @@
 package com.example.walletless.presentation.settings.components
 
 import android.annotation.SuppressLint
-import android.widget.RadioGroup
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column

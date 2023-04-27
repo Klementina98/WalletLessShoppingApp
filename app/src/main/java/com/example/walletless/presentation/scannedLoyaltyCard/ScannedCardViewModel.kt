@@ -7,7 +7,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.walletless.domain.LoyaltyCard
 import com.example.walletless.domain.LoyaltyCardRepository
 import com.example.walletless.domain.ScannedCardRepository
-import com.example.walletless.domain.ScannedCardWithLocationsDomain
+import com.example.walletless.domain.ScannedCard
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -20,8 +20,8 @@ class ScannedCardViewModel @Inject constructor(
     private val loyaltyCardsRepository: LoyaltyCardRepository,
 ) : ViewModel() {
 
-    private val _scannedLoyaltyCards = MutableStateFlow(emptyList<ScannedCardWithLocationsDomain>())
-    val scannedLoyaltyCards: StateFlow<List<ScannedCardWithLocationsDomain>> = _scannedLoyaltyCards
+    private val _scannedLoyaltyCards = MutableStateFlow(emptyList<ScannedCard>())
+    val scannedLoyaltyCards: StateFlow<List<ScannedCard>> = _scannedLoyaltyCards
 
     private val _loyaltyCard = MutableLiveData<LoyaltyCard>()
     val loyaltyCard: LiveData<LoyaltyCard> = _loyaltyCard
@@ -33,15 +33,15 @@ class ScannedCardViewModel @Inject constructor(
     }
 
     private suspend fun getAllScannedLoyaltyCards(){
-        scannedCardsRepository.getScannedCardsWithLocations()
+        scannedCardsRepository.getScannedCards()
             .collect { scannedLoyaltyCards ->
                 _scannedLoyaltyCards.value = scannedLoyaltyCards
             }
     }
 
-    private fun saveLoyaltyCardWithLocations(scannedCardWithLocationsDomain: ScannedCardWithLocationsDomain) {
+    private fun saveLoyaltyCardWithLocations(scannedCard: ScannedCard) {
         viewModelScope.launch {
-            scannedCardsRepository.saveScannedCardWithLocations(scannedCardWithLocationsDomain)
+            scannedCardsRepository.saveScannedCard(scannedCard)
         }
     }
 
@@ -49,7 +49,7 @@ class ScannedCardViewModel @Inject constructor(
         viewModelScope.launch {
             loyaltyCardsRepository.getLoyaltyCardById(cardId = cardId)
                 .collect {
-                    var scannedCard = ScannedCardWithLocationsDomain(
+                    var scannedCard = ScannedCard(
                         cardId = cardId,
                         scannedCode = code,
                         typeOfCode = format,
@@ -61,9 +61,9 @@ class ScannedCardViewModel @Inject constructor(
                 }
         }
     }
-    fun deleteScannedCard(card: ScannedCardWithLocationsDomain) {
+    fun deleteScannedCard(card: ScannedCard) {
         viewModelScope.launch {
-            scannedCardsRepository.deleteScannedCardWithLocations(card)
+            scannedCardsRepository.deleteScannedCard(card)
         }
     }
 }

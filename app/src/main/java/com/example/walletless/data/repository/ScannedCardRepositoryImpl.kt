@@ -1,8 +1,8 @@
 package com.example.walletless.data.repository
 
 import com.example.walletless.data.data_source.local.scannedLoyaltyCard.ScannedCardLocalDataSource
-import com.example.walletless.data.data_source.local.scannedLoyaltyCard.toLoyaltyCardWithLocationsDomain
-import com.example.walletless.domain.ScannedCardWithLocationsDomain
+import com.example.walletless.data.data_source.local.scannedLoyaltyCard.toScannedCardWithLocationsDomain
+import com.example.walletless.domain.ScannedCard
 import com.example.walletless.domain.ScannedCardRepository
 import com.example.walletless.domain.toScannedCardWithLocations
 import kotlinx.coroutines.flow.Flow
@@ -13,17 +13,17 @@ class ScannedCardRepositoryImpl @Inject constructor(
     private val localDataSource: ScannedCardLocalDataSource
 
 ) : ScannedCardRepository{
-    override suspend fun saveScannedCardWithLocations(scannedCardWithLocationsDomain: ScannedCardWithLocationsDomain) {
-        localDataSource.saveLoyaltyCardWithLocations(scannedCardWithLocationsDomain.toScannedCardWithLocations())
+    override suspend fun saveScannedCard(scannedCard: ScannedCard) {
+        localDataSource.saveScannedCard(scannedCard.toScannedCardWithLocations())
     }
-    override fun getScannedCardsWithLocations(): Flow<List<ScannedCardWithLocationsDomain>> {
-        return localDataSource.getLoyaltyCardsWithLocations().map {cardList->
+    override fun getScannedCards(): Flow<List<ScannedCard>> {
+        return localDataSource.getScannedCards().map { cardList->
             cardList.map {card ->
-                card.toLoyaltyCardWithLocationsDomain()
+                card.toScannedCardWithLocationsDomain()
             }
         }
     }
-    override suspend fun deleteScannedCardWithLocations(scannedCardWithLocationsDomain: ScannedCardWithLocationsDomain) {
-        localDataSource.deleteScannedCardWithLocations(scannedCardWithLocationsDomain.toScannedCardWithLocations())
+    override suspend fun deleteScannedCard(scannedCard: ScannedCard) {
+        localDataSource.deleteScannedCard(scannedCard.toScannedCardWithLocations())
     }
 }

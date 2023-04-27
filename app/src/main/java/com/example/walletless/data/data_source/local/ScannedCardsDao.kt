@@ -24,7 +24,7 @@ interface ScannedCardsDao {
     suspend fun insertLocation(location: LocationEntity)
 
     @Delete
-    suspend fun deleteScannedCardWithLocations(scannedCard: ScannedCardEntity)
+    suspend fun deleteScannedCard(scannedCard: ScannedCardEntity)
     @Delete
     suspend fun deleteLocation(location: LocationEntity)
 
@@ -34,7 +34,7 @@ interface ScannedCardsDao {
 
     @Transaction
     @Query("SELECT * FROM scanned_loyalty_cards")
-    fun getLoyaltyCardsWithLocations(): Flow<List<ScannedCardWithLocations>>
+    fun getScannedCards(): Flow<List<ScannedCardWithLocations>>
 
 
 
