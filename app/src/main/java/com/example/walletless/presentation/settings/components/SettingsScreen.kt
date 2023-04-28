@@ -126,7 +126,6 @@ fun LanguageGroup(context: Context, setLocale : (language: String, context: Cont
         }
     }
 }
-
 @Composable
 fun PrivatePolicyGroup() {
     val uriHandler = LocalUriHandler.current

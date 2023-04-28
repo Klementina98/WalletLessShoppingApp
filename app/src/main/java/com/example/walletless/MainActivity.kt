@@ -1,6 +1,7 @@
 package com.example.walletless
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Build
@@ -77,7 +78,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    fun setLocale(language: String, context: Context) {
+    private fun setLocale(language: String, context: Context) {
         val prefs = context.getSharedPreferences("MyAppPrefs", Context.MODE_PRIVATE)
         val editor = prefs.edit()
         editor.putString("selectedLanguage", language)
@@ -92,6 +93,9 @@ class MainActivity : ComponentActivity() {
 
         // Update the app's resources configuration with the new locale
         resources.updateConfiguration(configuration, resources.displayMetrics)
+
+        // Recreate the activity to apply the updated configuration immediately
+        (context as? Activity)?.recreate()
     }
 
 }
