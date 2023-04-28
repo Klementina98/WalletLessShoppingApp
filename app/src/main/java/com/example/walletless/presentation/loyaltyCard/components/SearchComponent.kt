@@ -29,13 +29,12 @@ fun SearchComponent(
     modifier: Modifier = Modifier,
     shape: Shape = RoundedCornerShape(8.dp),
     backgroundColor: Color = Color.Transparent,
-    borderColor: Color = Color.Gray,
+    borderColor: Color = Color.DarkGray,
     borderWidth: Int = 1,
     onSearchClicked: () -> Unit,
     onTextChanged: (String) -> Unit,
     value: String,
     textStyle: TextStyle = MaterialTheme.typography.body1.copy(color = Color.Black)
-
 ) {
     Row(
         modifier = modifier

@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
@@ -25,11 +26,12 @@ fun LoyaltyCardList(navController: NavController, viewModel: LoyaltyCardViewMode
     val allLoyaltyCards = viewModel.loyaltyCards.collectAsState()
     var searchText by remember { mutableStateOf("") }
 
-    Column {
+    AppBackground()
+
+    Column(modifier = Modifier
+        .padding(top = 20.dp)) {
         SearchComponent(
             modifier = Modifier.fillMaxWidth(),
-            backgroundColor = Color.White.copy(alpha = 0.1f),
-            borderColor = Color.Black,
             borderWidth = 1,
             onSearchClicked = { /* Handle search click */ },
             onTextChanged = { text -> searchText = text },

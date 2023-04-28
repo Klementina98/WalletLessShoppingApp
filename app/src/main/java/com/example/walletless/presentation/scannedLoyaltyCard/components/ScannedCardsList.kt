@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.walletless.presentation.loyaltyCard.components.AppBackground
 import com.example.walletless.presentation.scannedLoyaltyCard.ScannedCardViewModel
 
 @SuppressLint("StateFlowValueCalledInComposition")
@@ -31,6 +32,8 @@ import com.example.walletless.presentation.scannedLoyaltyCard.ScannedCardViewMod
 @Composable
 fun ScannedCardsList(viewModel: ScannedCardViewModel) {
     val allScannedCards by viewModel.scannedLoyaltyCards.collectAsState()
+
+    AppBackground()
 
     LazyColumn(
         modifier = Modifier.fillMaxSize().padding(all = 12.dp),

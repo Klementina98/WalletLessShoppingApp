@@ -30,7 +30,6 @@ fun ScannedCardItem(scannedCard: ScannedCard) {
         modifier = Modifier.padding(bottom = 20.dp).fillMaxWidth(),
         shape = RoundedCornerShape(corner = CornerSize(8.dp)),
         elevation = 8.dp,
-        backgroundColor = Color.White,
         onClick = {
             // Set the state variable to show the dialog
             showDialog.value = true

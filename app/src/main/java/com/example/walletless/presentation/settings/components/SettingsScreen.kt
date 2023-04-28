@@ -43,38 +43,32 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.walletless.R
+import com.example.walletless.presentation.loyaltyCard.components.AppBackground
 
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Composable
-fun SettingsTestNav(context: Context, setLocale : (language: String, context: Context) -> Unit) {
+fun SettingsTestNav(context: Context, setLocale: (language: String, context: Context) -> Unit) {
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(text = stringResource(id = R.string.settings)) },
-                backgroundColor = MaterialTheme.colors.primary
-            )
-        },
-        content = {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(16.dp)
-            ) {
-                LanguageGroup(context, setLocale)
-                Divider(modifier = Modifier.padding(vertical = 16.dp))
-                PrivatePolicyGroup()
-                Divider(modifier = Modifier.padding(vertical = 16.dp))
-                UserSupportGroup()
-                Divider(modifier = Modifier.padding(vertical = 16.dp))
-                AppInfoGroup()
-            }
-        }
-    )
+    AppBackground()
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        LanguageGroup(context, setLocale)
+        Divider(modifier = Modifier.padding(vertical = 16.dp))
+        PrivatePolicyGroup()
+        Divider(modifier = Modifier.padding(vertical = 16.dp))
+        UserSupportGroup()
+        Divider(modifier = Modifier.padding(vertical = 16.dp))
+        AppInfoGroup()
+    }
+
 }
 
 @Composable
-fun LanguageGroup(context: Context, setLocale : (language: String, context: Context) -> Unit) {
+fun LanguageGroup(context: Context, setLocale: (language: String, context: Context) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     var selectedLanguage by remember { mutableStateOf("English") }
 
@@ -126,6 +120,7 @@ fun LanguageGroup(context: Context, setLocale : (language: String, context: Cont
         }
     }
 }
+
 @Composable
 fun PrivatePolicyGroup() {
     val uriHandler = LocalUriHandler.current
@@ -134,7 +129,10 @@ fun PrivatePolicyGroup() {
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.Start
     ) {
-        Text(text = stringResource(id = R.string.privacyPolicyTitle), style = MaterialTheme.typography.h5)
+        Text(
+            text = stringResource(id = R.string.privacyPolicyTitle),
+            style = MaterialTheme.typography.h5
+        )
         Spacer(modifier = Modifier.height(8.dp))
         TextButton(
             onClick = { uriHandler.openUri("https://example.com/privacy-policy") }
@@ -202,9 +200,21 @@ fun AppInfoGroup() {
         Text(text = stringResource(id = R.string.aboutTheApp), style = MaterialTheme.typography.h5)
         Spacer(modifier = Modifier.height(8.dp))
         Column {
-            SubGroup(title = stringResource(id = R.string.app_name_title), value = stringResource(id = R.string.appName), icon = Icons.Filled.Home)
-            SubGroup(title = stringResource(id = R.string.version), value = "1.0.0", icon = Icons.Filled.Info)
-            SubGroup(title = stringResource(id = R.string.lastUpdate), value = "01.01.2023", icon = Icons.Filled.DateRange)
+            SubGroup(
+                title = stringResource(id = R.string.app_name_title),
+                value = stringResource(id = R.string.appName),
+                icon = Icons.Filled.Home
+            )
+            SubGroup(
+                title = stringResource(id = R.string.version),
+                value = "1.0.0",
+                icon = Icons.Filled.Info
+            )
+            SubGroup(
+                title = stringResource(id = R.string.lastUpdate),
+                value = "01.01.2023",
+                icon = Icons.Filled.DateRange
+            )
         }
     }
 }

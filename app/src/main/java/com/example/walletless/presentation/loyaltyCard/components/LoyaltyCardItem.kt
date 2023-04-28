@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
@@ -15,6 +18,8 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role.Companion.Image
@@ -30,22 +35,28 @@ import com.example.walletless.navigation.Screen
 fun LoyaltyCardItem(navController: NavController, loyaltyCard: LoyaltyCard) {
     navController.currentBackStackEntry?.arguments?.putParcelable("loyaltyCard", loyaltyCard)
     Card(
-        modifier = Modifier.fillMaxWidth().padding(all = 4.dp),
-        shape = RoundedCornerShape(corner = CornerSize(8.dp)),
+        modifier = Modifier.fillMaxWidth().padding(all = 6.dp),
+        shape = RoundedCornerShape(corner = CornerSize(10.dp)),
         elevation = 8.dp,
-        backgroundColor = Color.White,
+        backgroundColor = Color.Transparent.copy(alpha = 0.2f),
         onClick = {
             navController.navigate("${Screen.CameraScan.route}/${loyaltyCard.id}")
         }
     ) {
-        Row(modifier = Modifier.fillMaxSize(),
-        horizontalArrangement = Arrangement.Start,
-        verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.fillMaxSize().padding(all = 10.dp).padding(start = 5.dp),
+            horizontalArrangement = Arrangement.Start,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             GlideImage(
                 model = loyaltyCard.imageUrl,
                 contentDescription = null,
                 contentScale = ContentScale.FillWidth,
-                modifier = Modifier.size(180.dp).padding(10.dp)
+                modifier = Modifier
+                    .clip(
+                        RoundedCornerShape(10.dp)
+                    )
+                    .width(140.dp)
             )
             Text(
                 text = loyaltyCard.name,
@@ -54,5 +65,4 @@ fun LoyaltyCardItem(navController: NavController, loyaltyCard: LoyaltyCard) {
             )
         }
     }
-
 }

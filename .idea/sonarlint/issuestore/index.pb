@@ -43,8 +43,6 @@ Aapp/src/main/java/com/example/walletless/WalletLessApplication.kt,0/c/0cb2997f
 `app/src/main/java/com/example/walletless/presentation/scannedLoyaltyCard/ScannedCardViewModel.kt,c/8/c87de01f016aa9656710dc2c53ef59731d3e4a54
 ¡
 qapp/src/main/java/com/example/walletless/presentation/scannedLoyaltyCard/components/ScannedLoyaltyCardsTestNav.kt,6/f/6fabf7cdb64dc4b6bdf9191523d826e87b447af5
-–
-fapp/src/main/java/com/example/walletless/presentation/scannedLoyaltyCard/components/ScannedCardItem.kt,8/2/8201fc2c5afe1aac46f441813e97f8141d6cf860
 A
 gradle.properties,2/a/2afbb999f001938c88fa43fc2ef52abf0f8213e4
 H
