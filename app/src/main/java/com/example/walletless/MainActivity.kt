@@ -1,6 +1,8 @@
 package com.example.walletless
 
 import android.annotation.SuppressLint
+import android.content.Context
+import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -21,6 +23,7 @@ import com.example.walletless.ui.theme.WalletLessTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 import com.example.walletless.presentation.scannedLoyaltyCard.ScannedCardViewModel
+import java.util.*
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -33,7 +36,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-//        loyaltyCardViewModel.loadLoyaltyCards() // Call the function to start collecting the flow, or do the thing in the init() in viewModel
         setContent {
             WalletLessTheme {
                 val navController = rememberNavController()
@@ -67,10 +69,29 @@ class MainActivity : ComponentActivity() {
                     Navigation(
                         navController = navController,
                         scannedLoyaltyCardViewModel = scannedLoyaltyCardViewModel,
-                        loyaltyCardViewModel = loyaltyCardViewModel
-                    )
+                        loyaltyCardViewModel = loyaltyCardViewModel,
+                        context = this,
+                        setLocale = { language, context -> setLocale(language = language, context = context) } )
                 }
             }
         }
     }
+
+    fun setLocale(language: String, context: Context) {
+        val prefs = context.getSharedPreferences("MyAppPrefs", Context.MODE_PRIVATE)
+        val editor = prefs.edit()
+        editor.putString("selectedLanguage", language)
+        editor.apply()
+
+        val newLocale = Locale(language)
+        Locale.setDefault(newLocale)
+
+        val resources = context.resources
+        val configuration = Configuration(resources.configuration)
+        configuration.setLocale(newLocale)
+
+        // Update the app's resources configuration with the new locale
+        resources.updateConfiguration(configuration, resources.displayMetrics)
+    }
+
 }

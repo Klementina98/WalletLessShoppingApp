@@ -1,5 +1,6 @@
 package com.example.walletless.navigation
 
+import android.content.Context
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
@@ -18,7 +19,11 @@ import com.example.walletless.presentation.settings.components.SettingsTestNav
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
-fun Navigation(navController: NavHostController, scannedLoyaltyCardViewModel: ScannedCardViewModel, loyaltyCardViewModel: LoyaltyCardViewModel) {
+fun Navigation(navController: NavHostController,
+               scannedLoyaltyCardViewModel: ScannedCardViewModel,
+               loyaltyCardViewModel: LoyaltyCardViewModel,
+               context: Context,
+               setLocale : (language: String, context: Context) -> Unit) {
     NavHost(
         navController = navController,
         startDestination = Screen.ScannedLoyaltyCardsScreen.route
@@ -34,7 +39,7 @@ fun Navigation(navController: NavHostController, scannedLoyaltyCardViewModel: Sc
             LoyaltyCardList(navController = navController, viewModel = loyaltyCardViewModel)
         }
         composable(route = Screen.SettingsScreen.route) {
-            SettingsTestNav()
+            SettingsTestNav(context, setLocale)
         }
 
         composable(route = Screen.CameraScan.route + "/{loyaltyCardId}",

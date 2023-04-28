@@ -18,8 +18,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.border
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.walletless.R
 
 
 @Composable
@@ -46,7 +48,7 @@ fun SearchComponent(
             modifier = Modifier.weight(1f),
             value = value,
             onValueChange = onTextChanged,
-            label = { Text("Search") },
+            label = { Text(stringResource(id = R.string.search)) },
             textStyle = textStyle,
             colors = TextFieldDefaults.textFieldColors(
                 backgroundColor = Color.Transparent,

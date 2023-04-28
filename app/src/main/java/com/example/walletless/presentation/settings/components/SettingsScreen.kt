@@ -1,6 +1,7 @@
 package com.example.walletless.presentation.settings.components
 
 import android.annotation.SuppressLint
+import android.content.Context
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -44,7 +46,8 @@ import com.example.walletless.R
 
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Composable
-fun SettingsTestNav() {
+fun SettingsTestNav(context: Context, setLocale : (language: String, context: Context) -> Unit) {
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -58,7 +61,7 @@ fun SettingsTestNav() {
                     .fillMaxSize()
                     .padding(16.dp)
             ) {
-                LanguageGroup()
+                LanguageGroup(context, setLocale)
                 Divider(modifier = Modifier.padding(vertical = 16.dp))
                 PrivatePolicyGroup()
                 Divider(modifier = Modifier.padding(vertical = 16.dp))
@@ -71,7 +74,7 @@ fun SettingsTestNav() {
 }
 
 @Composable
-fun LanguageGroup() {
+fun LanguageGroup(context: Context, setLocale : (language: String, context: Context) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     var selectedLanguage by remember { mutableStateOf("English") }
 
@@ -108,12 +111,14 @@ fun LanguageGroup() {
         ) {
             DropdownMenuItem(onClick = {
                 selectedLanguage = "English"
+                setLocale("en", context) // call setLocale() with language code "en"
                 expanded = false
             }) {
                 Text(text = stringResource(id = R.string.english))
             }
             DropdownMenuItem(onClick = {
                 selectedLanguage = "Macedonian"
+                setLocale("mk", context) // call setLocale() with language code "mk"
                 expanded = false
             }) {
                 Text(text = stringResource(id = R.string.macedonian))
