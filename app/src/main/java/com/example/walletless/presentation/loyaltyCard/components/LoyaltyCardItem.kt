@@ -34,10 +34,12 @@ import com.example.walletless.navigation.Screen
 @Composable
 fun LoyaltyCardItem(navController: NavController, loyaltyCard: LoyaltyCard) {
     navController.currentBackStackEntry?.arguments?.putParcelable("loyaltyCard", loyaltyCard)
+
+
     Card(
         modifier = Modifier.fillMaxWidth().padding(all = 6.dp),
         shape = RoundedCornerShape(corner = CornerSize(10.dp)),
-        elevation = 8.dp,
+        elevation = 0.dp,
         backgroundColor = Color.Transparent.copy(alpha = 0.2f),
         onClick = {
             navController.navigate("${Screen.CameraScan.route}/${loyaltyCard.id}")
