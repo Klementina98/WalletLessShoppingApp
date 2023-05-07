@@ -19,7 +19,6 @@ class LoyaltyCardViewModel @Inject constructor(
     val loyaltyCards: StateFlow<List<LoyaltyCard>> = _loyaltyCards
 
     private val _filteredLoyaltyCards = MutableStateFlow(emptyList<LoyaltyCard>())
-    val filteredLoyaltyCards: StateFlow<List<LoyaltyCard>> = _filteredLoyaltyCards
 
     init {
         viewModelScope.launch {
@@ -30,23 +29,4 @@ class LoyaltyCardViewModel @Inject constructor(
                 }
         }
     }
-
-    fun filterLoyaltyCards(query: String) {
-        val filteredList = _loyaltyCards.value.filter {
-            it.name.contains(query, ignoreCase = true)
-        }
-        _filteredLoyaltyCards.value = filteredList
-    }
-
-//    fun getLoyaltyCardById(cardId: String): LiveData<LoyaltyCard> {
-//        val liveData = MutableLiveData<LoyaltyCard>()
-//
-//        viewModelScope.launch {
-//            loyaltyCardRepository.getLoyaltyCardById(cardId)
-//                .collect { loyaltyCard ->
-//                    liveData.value = loyaltyCard
-//                }
-//        }
-//        return liveData
-//    }
 }

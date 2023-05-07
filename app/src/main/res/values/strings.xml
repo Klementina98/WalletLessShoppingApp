@@ -53,4 +53,6 @@
     <string name="continueToLogin">Continue to Log In</string>
     <string name="resetPasswordHint">If the email is associated with an account, you will receive instructions on your email on how to reset it.</string>
     <string name="privacyPolicy">Information collected when using the application While using the WalletLess application, we collect and process certain information about you. For more information, please refer to our Privacy Policy.</string>
+    <string name="start_scanning">Start scanning</string>
+    <string name="empty_wallet">Your wallet seems to be empty.</string>
 </resources>
