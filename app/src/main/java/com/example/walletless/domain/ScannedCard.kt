@@ -10,6 +10,7 @@ data class ScannedCard(
     val locations: List<Location>,
     var scannedCode: String,
     var typeOfCode: String,
+    var distanceFromUser: Double = 0.0  // Add this property for distance from the user's location
 )
 
 fun ScannedCard.toScannedCardWithLocations(): ScannedCardWithLocations {

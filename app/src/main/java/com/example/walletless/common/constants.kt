@@ -1,5 +1,5 @@
 package com.example.walletless.common
 
 object Constants {
-    const val CARDS_COLLECTION = "Development"
+    const val LOCATION_PERMISSION_REQUEST_CODE = 100
 }

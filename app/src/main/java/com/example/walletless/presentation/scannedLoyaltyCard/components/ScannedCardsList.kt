@@ -1,6 +1,7 @@
 package com.example.walletless.presentation.scannedLoyaltyCard.components
 
 import android.annotation.SuppressLint
+import android.location.Location
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -27,8 +28,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.rememberDismissState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -42,19 +46,32 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.walletless.R
 import com.example.walletless.presentation.loyaltyCard.components.AppBackground
+import com.example.walletless.presentation.scannedLoyaltyCard.LocationManager
 import com.example.walletless.presentation.scannedLoyaltyCard.ScannedCardViewModel
 
 @SuppressLint("StateFlowValueCalledInComposition")
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
-fun ScannedCardsList(viewModel: ScannedCardViewModel) {
+fun ScannedCardsList(viewModel: ScannedCardViewModel, locationManager: LocationManager) {
     val allScannedCards by viewModel.scannedLoyaltyCards.collectAsState()
+    val userLocation by locationManager.userLocation.collectAsState()
+
+    // Retrieve user location when the composable is first composed
+    LaunchedEffect(Unit) {
+        locationManager.fetchUserLocation()
+    }
 
     AppBackground()
 
     if (allScannedCards.isEmpty()) {
         EmptyState()
     } else {
+        val sortedScannedCards = if (userLocation != null) {
+            viewModel.sortCardsByDistance(allScannedCards, userLocation)
+        }
+        else {
+            allScannedCards
+        }
 
         LazyColumn(
             modifier = Modifier
@@ -64,7 +81,7 @@ fun ScannedCardsList(viewModel: ScannedCardViewModel) {
         ) {
 
             itemsIndexed(
-                items = allScannedCards,
+                items = sortedScannedCards,
                 key = { index, item -> item.hashCode() }
             ) { index, item ->
                 val state = rememberDismissState(

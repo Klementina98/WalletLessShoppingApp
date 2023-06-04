@@ -1,42 +1,91 @@
 package com.example.walletless.presentation.scannedLoyaltyCard
 
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
+import android.location.Location
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.walletless.domain.LoyaltyCard
 import com.example.walletless.domain.LoyaltyCardRepository
-import com.example.walletless.domain.ScannedCardRepository
 import com.example.walletless.domain.ScannedCard
+import com.example.walletless.domain.ScannedCardRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import java.lang.Math.atan2
+import java.lang.Math.cos
+import java.lang.Math.sin
+import java.lang.Math.sqrt
 import javax.inject.Inject
 
 @HiltViewModel
 class ScannedCardViewModel @Inject constructor(
     private val scannedCardsRepository: ScannedCardRepository,
     private val loyaltyCardsRepository: LoyaltyCardRepository,
+    private val locationManager: LocationManager
 ) : ViewModel() {
-
     private val _scannedLoyaltyCards = MutableStateFlow(emptyList<ScannedCard>())
     val scannedLoyaltyCards: StateFlow<List<ScannedCard>> = _scannedLoyaltyCards
 
-    private val _loyaltyCard = MutableLiveData<LoyaltyCard>()
-    val loyaltyCard: LiveData<LoyaltyCard> = _loyaltyCard
-
     init {
+        observeUserLocation()
+    }
+
+    private fun observeUserLocation() {
         viewModelScope.launch {
-            getAllScannedLoyaltyCards()
+            locationManager.userLocation
+                .collect { location ->
+                    // Perform sorting logic here based on the new location
+                    // For example:
+                    getAllScannedLoyaltyCards(location)
+                }
         }
     }
 
-    private suspend fun getAllScannedLoyaltyCards(){
+
+    private suspend fun getAllScannedLoyaltyCards(userLocation: Location?) {
         scannedCardsRepository.getScannedCards()
             .collect { scannedLoyaltyCards ->
-                _scannedLoyaltyCards.value = scannedLoyaltyCards
+                val sortedCards = sortCardsByDistance(scannedLoyaltyCards, userLocation)
+                _scannedLoyaltyCards.value = sortedCards
             }
+    }
+
+    fun sortCardsByDistance(cards: List<ScannedCard>, userLocation: Location?): List<ScannedCard> {
+        return if (userLocation != null) {
+            cards.map { card ->
+                val closestLocation = card.locations.minByOrNull { location ->
+                    calculateDistance(
+                        userLocation.latitude,
+                        userLocation.longitude,
+                        location.latitude,
+                        location.longitude
+                    )
+                }
+                val distance = closestLocation?.let { location ->
+                    calculateDistance(
+                        userLocation.latitude,
+                        userLocation.longitude,
+                        location.latitude,
+                        location.longitude
+                    )
+                } ?: 0.0
+                card.copy(distanceFromUser = distance)
+            }.sortedBy { card -> card.distanceFromUser }
+        } else {
+            cards
+        }
+    }
+
+
+    private fun calculateDistance(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+        val earthRadius = 6371 // Radius of the Earth in kilometers
+
+        val dLat = Math.toRadians(lat2 - lat1)
+        val dLon = Math.toRadians(lon2 - lon1)
+        val a = sin(dLat / 2) * sin(dLat / 2) +
+            cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) *
+            sin(dLon / 2) * sin(dLon / 2)
+        val c = 2 * atan2(sqrt(a), sqrt(1 - a))
+        return earthRadius * c
     }
 
     private fun saveLoyaltyCardWithLocations(scannedCard: ScannedCard) {
@@ -61,6 +110,7 @@ class ScannedCardViewModel @Inject constructor(
                 }
         }
     }
+
     fun deleteScannedCard(card: ScannedCard) {
         viewModelScope.launch {
             scannedCardsRepository.deleteScannedCard(card)

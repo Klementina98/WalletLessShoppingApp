@@ -12,9 +12,9 @@ import androidx.navigation.navArgument
 import com.example.walletless.presentation.camera.CameraScan
 import com.example.walletless.presentation.loyaltyCard.LoyaltyCardViewModel
 import com.example.walletless.presentation.loyaltyCard.components.LoyaltyCardList
+import com.example.walletless.presentation.scannedLoyaltyCard.LocationManager
 import com.example.walletless.presentation.scannedLoyaltyCard.ScannedCardViewModel
 import com.example.walletless.presentation.scannedLoyaltyCard.components.ScannedCardsList
-import com.example.walletless.presentation.scannedLoyaltyCard.components.ScannedLoyaltyCardsScreenTest
 import com.example.walletless.presentation.settings.components.SettingsTestNav
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -23,7 +23,8 @@ fun Navigation(navController: NavHostController,
                scannedLoyaltyCardViewModel: ScannedCardViewModel,
                loyaltyCardViewModel: LoyaltyCardViewModel,
                context: Context,
-               setLocale : (language: String, context: Context) -> Unit) {
+               setLocale : (language: String, context: Context) -> Unit,
+                locationManager: LocationManager,) {
     NavHost(
         navController = navController,
         startDestination = Screen.ScannedLoyaltyCardsScreen.route
@@ -31,7 +32,7 @@ fun Navigation(navController: NavHostController,
         composable(
             route = Screen.ScannedLoyaltyCardsScreen.route,
         ) {
-            ScannedCardsList(viewModel = scannedLoyaltyCardViewModel)
+            ScannedCardsList(viewModel = scannedLoyaltyCardViewModel, locationManager = locationManager)
         }
         composable(
             route = Screen.LoyaltyCardsScreen.route
