@@ -23,6 +23,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.walletless.domain.ScannedCard
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.WriterException
@@ -31,22 +32,27 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 @Composable
-fun CreateQRCode(qrCode: String){
+fun CreateQRCode(scannedCard: ScannedCard) {
     Column(
         modifier = Modifier
             .padding(top = 10.dp)
             .fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        Text(
+            text = scannedCard.name,
+            style = MaterialTheme.typography.h5,
+            modifier = Modifier.padding(vertical = 8.dp)
+        )
         Image(
-            painter = rememberQrBitmapPainter(content = qrCode),
-            contentDescription = qrCode,
+            painter = rememberQrBitmapPainter(content = scannedCard.scannedCode,),
+            contentDescription = scannedCard.scannedCode,
             contentScale = ContentScale.FillBounds,
             modifier = Modifier.size(170.dp)
         )
 
         Text(
-            text = qrCode,
+            text = scannedCard.scannedCode,
             style = MaterialTheme.typography.h6,
             modifier = Modifier.padding(vertical = 8.dp)
         )

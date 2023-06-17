@@ -1,12 +1,19 @@
 package com.example.walletless.presentation.scannedLoyaltyCard.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.Icon
+import androidx.compose.material.IconButton
 import androidx.compose.material.Surface
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,7 +34,9 @@ fun ScannedCardItem(scannedCard: ScannedCard) {
     val showDialog = remember { mutableStateOf(false) }
 
     Card(
-        modifier = Modifier.padding(bottom = 20.dp).fillMaxWidth(),
+        modifier = Modifier
+            .padding(bottom = 20.dp)
+            .fillMaxWidth(),
         shape = RoundedCornerShape(corner = CornerSize(8.dp)),
         elevation = 8.dp,
         onClick = {
@@ -44,15 +53,31 @@ fun ScannedCardItem(scannedCard: ScannedCard) {
     }
     // Dialog composable to show the QR code
     if (showDialog.value) {
-        Dialog(onDismissRequest = { showDialog.value = false }) {
-            Surface(
-                shape = RoundedCornerShape(corner = CornerSize(8.dp)),
-                modifier = Modifier.padding(8.dp)
-            ) {
-                CreateQRCode(
-                    scannedCard.scannedCode,
-                )
+        Dialog(
+            onDismissRequest = { showDialog.value = false },
+            content = {
+                Surface(
+                    shape = RoundedCornerShape(corner = CornerSize(8.dp)),
+                    color = Color.White.copy(alpha = 0.9f), // Set the desired background color with transparency
+                    modifier = Modifier.padding(8.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End
+                    ) {
+                        IconButton(
+                            onClick = { showDialog.value = false },
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Close,
+                                contentDescription = "Close",
+                                tint = Color.Black
+                            )
+                        }
+                    }
+                    CreateQRCode(scannedCard)
+                }
             }
-        }
+        )
     }
 }
