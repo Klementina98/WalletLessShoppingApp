@@ -2,7 +2,9 @@ package com.example.walletless.presentation.settings.components
 
 import android.annotation.SuppressLint
 import android.content.Context
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,22 +15,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Divider
-import androidx.compose.material.DropdownMenu
-import androidx.compose.material.DropdownMenuItem
 import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
 import androidx.compose.material.TextButton
-import androidx.compose.material.TopAppBar
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,14 +30,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.walletless.R
 import com.example.walletless.presentation.loyaltyCard.components.AppBackground
+import com.example.walletless.presentation.settings.Language
 
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Composable
@@ -69,104 +64,124 @@ fun SettingsTestNav(context: Context, setLocale: (language: String, context: Con
 
 @Composable
 fun LanguageGroup(context: Context, setLocale: (language: String, context: Context) -> Unit) {
+    val languageOptions = listOf(Language.English, Language.Macedonian)
+    var selectedLanguage by remember { mutableStateOf(Language.English) }
     var expanded by remember { mutableStateOf(false) }
-    var selectedLanguage by remember { mutableStateOf("English") }
 
-    Column(
-        modifier = Modifier.fillMaxWidth()
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = stringResource(id = R.string.language),
             style = MaterialTheme.typography.h5
         )
         Spacer(modifier = Modifier.height(8.dp))
+
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable(onClick = { expanded = true })
+                .clip(RoundedCornerShape(10.dp))
+                .background(color = Color.White.copy(alpha = 0.3f))
         ) {
-            Text(
-                text = selectedLanguage,
-                style = MaterialTheme.typography.body1,
+            Row(
                 modifier = Modifier
                     .padding(16.dp)
-            )
-            Icon(
-                imageVector = Icons.Default.ArrowDropDown,
-                contentDescription = "Expand language menu",
-                tint = Color.Gray,
-                modifier = Modifier.padding(16.dp)
-            )
-        }
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            DropdownMenuItem(onClick = {
-                selectedLanguage = "English"
-                setLocale("en", context) // call setLocale() with language code "en"
-                expanded = false
-            }) {
-                Text(text = stringResource(id = R.string.english))
+                    .clickable(onClick = { expanded = !expanded })
+            ) {
+                Text(
+                    text = selectedLanguage.displayName,
+                    style = MaterialTheme.typography.body1,
+                    modifier = Modifier.weight(1f)
+                )
+                Spacer(modifier = Modifier.width(16.dp))
+                Icon(
+                    imageVector = Icons.Default.SwapVert,
+                    contentDescription = "Expand language menu",
+                    tint = Color.Black
+                )
             }
-            DropdownMenuItem(onClick = {
-                selectedLanguage = "Macedonian"
-                setLocale("mk", context) // call setLocale() with language code "mk"
-                expanded = false
-            }) {
-                Text(text = stringResource(id = R.string.macedonian))
+        }
+        if (expanded) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color.White.copy(alpha = 0.8f))
+            ) {
+                languageOptions.forEach { language ->
+                    Text(
+                        text = language.displayName,
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .clickable(onClick = {
+                                setLocale(language.code, context)
+                                expanded = false
+                            })
+                    )
+                }
             }
         }
     }
 }
+
+
 
 @Composable
 fun PrivatePolicyGroup() {
-    val uriHandler = LocalUriHandler.current
-
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.Start
+    Text(
+        text = stringResource(id = R.string.privacyPolicyTitle), style = MaterialTheme.typography.h5
+    )
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(8.dp)
+            .clip(RoundedCornerShape(10.dp)) // Apply rounded corners
+            .background(color = Color.White.copy(alpha = 0.3f)) // Apply white transparent background color
     ) {
-        Text(
-            text = stringResource(id = R.string.privacyPolicyTitle),
-            style = MaterialTheme.typography.h5
+        SettingsSection(
+            icon = Icons.Filled.Info,
+            eventName = R.string.termsAndConditions,
+            action = "https://example.com/privacy-policy"
         )
-        Spacer(modifier = Modifier.height(8.dp))
-        TextButton(
-            onClick = { uriHandler.openUri("https://example.com/privacy-policy") }
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.Info, contentDescription = "Info Icon")
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(text = stringResource(id = R.string.termsAndConditions))
-            }
-        }
     }
+
 }
 
 @Composable
-fun UserSupportGroup() {
+fun SettingsSection(icon: ImageVector, eventName: Int, action: String) {
     val uriHandler = LocalUriHandler.current
 
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.Start
+    Spacer(modifier = Modifier.height(8.dp))
+
+    IconTextButton(text = stringResource(id = eventName),
+        icon = icon,
+        onClick = { uriHandler.openUri(action) })
+}
+
+
+@Composable
+fun UserSupportGroup() {
+
+    Text(
+        text = stringResource(id = R.string.support), style = MaterialTheme.typography.h5
+    )
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(8.dp)
+            .clip(RoundedCornerShape(10.dp)) // Apply rounded corners
+            .background(color = Color.White.copy(alpha = 0.3f)) // Apply white transparent background color
     ) {
-        Text(text = stringResource(id = R.string.support), style = MaterialTheme.typography.h5)
-        Spacer(modifier = Modifier.height(8.dp))
-        IconTextButton(
-            text = stringResource(id = R.string.callUs),
-            icon = Icons.Default.Phone,
-            onClick = { uriHandler.openUri("tel:+123456789") }
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        IconTextButton(
-            text = stringResource(id = R.string.emailUs),
-            icon = Icons.Default.Email,
-            onClick = { uriHandler.openUri("mailto:support@example.com") }
-        )
+
+        Column(
+            modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.Start
+        ) {
+            SettingsSection(
+                icon = Icons.Filled.Phone, eventName = R.string.callUs, action = "tel:+123456789"
+            )
+            SettingsSection(
+                icon = Icons.Filled.Email,
+                eventName = R.string.emailUs,
+                action = "mailto:support@example.com"
+            )
+        }
     }
 }
 
@@ -181,25 +196,28 @@ fun IconTextButton(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = icon,
-                contentDescription = null,
-                modifier = Modifier.size(24.dp)
+                imageVector = icon, contentDescription = null, modifier = Modifier.size(24.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
-            Text(text = text)
+            Text(text = text, style = MaterialTheme.typography.subtitle1)
         }
     }
 }
 
 @Composable
 fun AppInfoGroup() {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.Start
+
+    Text(text = stringResource(id = R.string.aboutTheApp), style = MaterialTheme.typography.h5)
+    Spacer(modifier = Modifier.height(8.dp))
+    Box(
+        modifier = Modifier
+            .padding(8.dp)
+            .clip(RoundedCornerShape(10.dp)) // Apply rounded corners
+            .background(color = Color.White.copy(alpha = 0.3f)) // Apply white transparent background color
     ) {
-        Text(text = stringResource(id = R.string.aboutTheApp), style = MaterialTheme.typography.h5)
-        Spacer(modifier = Modifier.height(8.dp))
-        Column {
+        Column(
+            modifier = Modifier.padding(8.dp)
+        ) {
             SubGroup(
                 title = stringResource(id = R.string.app_name_title),
                 value = stringResource(id = R.string.appName),
@@ -219,31 +237,28 @@ fun AppInfoGroup() {
     }
 }
 
+
 @Composable
 fun SubGroup(title: String, value: String, icon: ImageVector) {
     Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth()
+        verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()
     ) {
         Icon(
-            imageVector = icon,
-            contentDescription = null,
-            modifier = Modifier.padding(end = 8.dp)
+            imageVector = icon, contentDescription = null, modifier = Modifier.padding(end = 8.dp)
         )
         Column(
             modifier = Modifier.weight(1f)
         ) {
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = title,
-                style = MaterialTheme.typography.subtitle1
+                text = title, style = MaterialTheme.typography.subtitle1
             )
             Text(
-                text = value,
-                style = MaterialTheme.typography.body1
+                text = value, style = MaterialTheme.typography.body1
             )
             Spacer(modifier = Modifier.height(8.dp))
         }
     }
 }
+
 
