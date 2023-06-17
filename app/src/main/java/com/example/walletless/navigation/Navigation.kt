@@ -15,7 +15,7 @@ import com.example.walletless.presentation.loyaltyCard.components.LoyaltyCardLis
 import com.example.walletless.presentation.scannedLoyaltyCard.LocationManager
 import com.example.walletless.presentation.scannedLoyaltyCard.ScannedCardViewModel
 import com.example.walletless.presentation.scannedLoyaltyCard.components.ScannedCardsList
-import com.example.walletless.presentation.settings.components.SettingsTestNav
+import com.example.walletless.presentation.settings.components.SettingsContainer
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
@@ -40,7 +40,7 @@ fun Navigation(navController: NavHostController,
             LoyaltyCardList(navController = navController, viewModel = loyaltyCardViewModel)
         }
         composable(route = Screen.SettingsScreen.route) {
-            SettingsTestNav(context, setLocale)
+            SettingsContainer(context, setLocale)
         }
 
         composable(route = Screen.CameraScan.route + "/{loyaltyCardId}",

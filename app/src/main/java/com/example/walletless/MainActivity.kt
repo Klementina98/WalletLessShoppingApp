@@ -12,9 +12,14 @@ import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.compose.material.Scaffold
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddBox
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.PlusOne
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Wallet
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.rememberNavController
 import com.example.walletless.navigation.BottomNavItem
 import com.example.walletless.navigation.BottomNavigationBar
@@ -51,19 +56,19 @@ class MainActivity : ComponentActivity() {
                         BottomNavigationBar(
                             items = listOf(
                                 BottomNavItem(
-                                    name = "Home",
+                                    name = stringResource(id = R.string.dashboard),
                                     route = "home",
-                                    icon = Icons.Default.Home
+                                    icon = Icons.Filled.Wallet
                                 ),
                                 BottomNavItem(
-                                    name = "Merchants",
+                                    name = stringResource(id = R.string.loyaltyCards),
                                     route = "merchants",
-                                    icon = Icons.Default.ShoppingCart
+                                    icon = Icons.Filled.AddBox
                                 ),
                                 BottomNavItem(
-                                    name = "Settings",
+                                    name = stringResource(id = R.string.settings),
                                     route = "settings",
-                                    icon = Icons.Default.Settings
+                                    icon = Icons.Filled.Tune
                                 )
                             ),
                             navController = navController,

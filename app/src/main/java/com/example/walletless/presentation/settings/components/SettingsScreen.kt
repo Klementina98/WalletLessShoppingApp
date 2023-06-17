@@ -4,7 +4,6 @@ import android.annotation.SuppressLint
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,7 +41,7 @@ import com.example.walletless.presentation.settings.Language
 
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Composable
-fun SettingsTestNav(context: Context, setLocale: (language: String, context: Context) -> Unit) {
+fun SettingsContainer(context: Context, setLocale: (language: String, context: Context) -> Unit) {
 
     AppBackground()
 
@@ -65,7 +64,7 @@ fun SettingsTestNav(context: Context, setLocale: (language: String, context: Con
 @Composable
 fun LanguageGroup(context: Context, setLocale: (language: String, context: Context) -> Unit) {
     val languageOptions = listOf(Language.English, Language.Macedonian)
-    var selectedLanguage by remember { mutableStateOf(Language.English) }
+    val selectedLanguage by remember { mutableStateOf(Language.English) }
     var expanded by remember { mutableStateOf(false) }
 
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -121,8 +120,6 @@ fun LanguageGroup(context: Context, setLocale: (language: String, context: Conte
     }
 }
 
-
-
 @Composable
 fun PrivatePolicyGroup() {
     Text(
@@ -174,12 +171,12 @@ fun UserSupportGroup() {
             modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.Start
         ) {
             SettingsSection(
-                icon = Icons.Filled.Phone, eventName = R.string.callUs, action = "tel:+123456789"
+                icon = Icons.Filled.WebAsset, eventName = R.string.visitUs, action = "https://walletlessapp.com/"
             )
             SettingsSection(
                 icon = Icons.Filled.Email,
                 eventName = R.string.emailUs,
-                action = "mailto:support@example.com"
+                action = "mailto:walletlessapp@gmail.com"
             )
         }
     }
@@ -224,7 +221,7 @@ fun AppInfoGroup() {
                 icon = Icons.Filled.Home
             )
             SubGroup(
-                title = stringResource(id = R.string.version),
+                title = stringResource(id = R.string.systemVersion),
                 value = "1.0.0",
                 icon = Icons.Filled.Info
             )
