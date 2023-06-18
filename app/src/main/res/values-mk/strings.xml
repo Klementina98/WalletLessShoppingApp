@@ -33,6 +33,7 @@
     <string name="legalPolicyContactUs">За повеќе правна политика, контактирајте не.</string>
     <string name="noInternet">Не може да се воспостави врска</string>
     <string name="canNotScan">Скенираните картички нема да се зачуваат!</string>
+    <string name="scanCard">Скенирајте ја вашата картица</string>
     <string name="mailProviderMissing">Недостасува давател на пошта.</string>
     <string name="welcomeText">Добредојдовте на WalletLess</string>
     <string name="login">Најавете се</string>

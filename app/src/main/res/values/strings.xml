@@ -33,6 +33,7 @@
     <string name="legalPolicyContactUs">For more Legal Policy, contact us.</string>
     <string name="noInternet">Can not establish connection</string>
     <string name="canNotScan">Scanned cards will not be saved!</string>
+    <string name="scanCard">Scan your card\'s barcode</string>
     <string name="mailProviderMissing">Mail provider missing.</string>
     <string name="welcomeText">Welcome to WalletLess</string>
     <string name="login">Log In</string>
