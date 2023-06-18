@@ -22,7 +22,8 @@ fun DefaultAppBar(
                 textAlign = TextAlign.Center
             )
         },
-        backgroundColor = Color(0x00FFFFFF),
+        contentColor = Color.Transparent,
+        backgroundColor = Color.Transparent,
         elevation = 0.dp // Set elevation to 0 to remove the shadow
     )
 }

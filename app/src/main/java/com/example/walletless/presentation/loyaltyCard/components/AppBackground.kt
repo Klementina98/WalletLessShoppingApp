@@ -16,27 +16,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TileMode
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 
 @Preview
 @Composable
 fun AppBackground() {
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(
-                Brush.linearGradient(
-                    colors = listOf(
-                        Color(0xff00ffff),
-                        Color(0x4d9932cc)
-                    ),
-                    start = Offset(0f, 0f),
-                    end = Offset(1f, 1f),
-                    tileMode = TileMode.Clamp
-                )
-            )
-
-
-    ) {
+    Box {
+        
         Canvas(modifier = Modifier.fillMaxSize()) {
             val gradient = Brush.linearGradient(
                 listOf(
@@ -49,6 +35,7 @@ fun AppBackground() {
             )
             drawRect(brush = gradient)
         }
+
         Canvas(modifier = Modifier
             .size(300.dp)
             .offset((-100).dp, (-150).dp)) {

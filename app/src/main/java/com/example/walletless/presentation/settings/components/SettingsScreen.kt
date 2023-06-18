@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Divider
 import androidx.compose.material.Icon
 import androidx.compose.material.MaterialTheme
+import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
 import androidx.compose.material.TextButton
 import androidx.compose.material.icons.Icons
@@ -36,6 +37,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.walletless.R
+import com.example.walletless.presentation.DefaultAppBar
 import com.example.walletless.presentation.loyaltyCard.components.AppBackground
 import com.example.walletless.presentation.settings.Language
 
@@ -43,22 +45,29 @@ import com.example.walletless.presentation.settings.Language
 @Composable
 fun SettingsContainer(context: Context, setLocale: (language: String, context: Context) -> Unit) {
 
-    AppBackground()
+    Box {
+        AppBackground()
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-    ) {
-        LanguageGroup(context, setLocale)
-        Divider(modifier = Modifier.padding(vertical = 16.dp))
-        PrivatePolicyGroup()
-        Divider(modifier = Modifier.padding(vertical = 16.dp))
-        UserSupportGroup()
-        Divider(modifier = Modifier.padding(vertical = 16.dp))
-        AppInfoGroup()
+        Scaffold(
+            topBar = { DefaultAppBar(title = stringResource(id = R.string.settings))},
+            backgroundColor = Color.Transparent,
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(20.dp)
+            ) {
+                LanguageGroup(context, setLocale)
+                Divider(modifier = Modifier.padding(vertical = 16.dp))
+                PrivatePolicyGroup()
+                Divider(modifier = Modifier.padding(vertical = 16.dp))
+                UserSupportGroup()
+                Divider(modifier = Modifier.padding(vertical = 16.dp))
+                AppInfoGroup()
+            }
+        }
+
     }
-
 }
 
 @Composable
@@ -69,8 +78,7 @@ fun LanguageGroup(context: Context, setLocale: (language: String, context: Conte
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = stringResource(id = R.string.language),
-            style = MaterialTheme.typography.h5
+            text = stringResource(id = R.string.language), style = MaterialTheme.typography.h5
         )
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -128,7 +136,6 @@ fun PrivatePolicyGroup() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp)
             .clip(RoundedCornerShape(10.dp)) // Apply rounded corners
             .background(color = Color.White.copy(alpha = 0.3f)) // Apply white transparent background color
     ) {
@@ -147,7 +154,8 @@ fun SettingsSection(icon: ImageVector, eventName: Int, action: String) {
 
     Spacer(modifier = Modifier.height(8.dp))
 
-    IconTextButton(text = stringResource(id = eventName),
+    IconTextButton(
+        text = stringResource(id = eventName),
         icon = icon,
         onClick = { uriHandler.openUri(action) })
 }
@@ -162,7 +170,6 @@ fun UserSupportGroup() {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp)
             .clip(RoundedCornerShape(10.dp)) // Apply rounded corners
             .background(color = Color.White.copy(alpha = 0.3f)) // Apply white transparent background color
     ) {
@@ -171,7 +178,9 @@ fun UserSupportGroup() {
             modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.Start
         ) {
             SettingsSection(
-                icon = Icons.Filled.WebAsset, eventName = R.string.visitUs, action = "https://walletlessapp.com/"
+                icon = Icons.Filled.WebAsset,
+                eventName = R.string.visitUs,
+                action = "https://walletlessapp.com/"
             )
             SettingsSection(
                 icon = Icons.Filled.Email,
@@ -208,7 +217,6 @@ fun AppInfoGroup() {
     Spacer(modifier = Modifier.height(8.dp))
     Box(
         modifier = Modifier
-            .padding(8.dp)
             .clip(RoundedCornerShape(10.dp)) // Apply rounded corners
             .background(color = Color.White.copy(alpha = 0.3f)) // Apply white transparent background color
     ) {

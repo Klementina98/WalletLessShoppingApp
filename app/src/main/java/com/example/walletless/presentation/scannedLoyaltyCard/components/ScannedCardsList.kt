@@ -1,7 +1,6 @@
 package com.example.walletless.presentation.scannedLoyaltyCard.components
 
 import android.annotation.SuppressLint
-import android.location.Location
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,6 +21,7 @@ import androidx.compose.material.DismissDirection
 import androidx.compose.material.DismissValue
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Icon
+import androidx.compose.material.Scaffold
 import androidx.compose.material.SwipeToDismiss
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
@@ -31,11 +31,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -45,11 +42,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.walletless.R
+import com.example.walletless.presentation.DefaultAppBar
 import com.example.walletless.presentation.loyaltyCard.components.AppBackground
 import com.example.walletless.presentation.scannedLoyaltyCard.LocationManager
 import com.example.walletless.presentation.scannedLoyaltyCard.ScannedCardViewModel
 
-@SuppressLint("StateFlowValueCalledInComposition")
+@SuppressLint("StateFlowValueCalledInComposition", "UnusedMaterialScaffoldPaddingParameter")
 @OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun ScannedCardsList(viewModel: ScannedCardViewModel, locationManager: LocationManager) {
@@ -61,68 +59,76 @@ fun ScannedCardsList(viewModel: ScannedCardViewModel, locationManager: LocationM
         locationManager.fetchUserLocation()
     }
 
-    AppBackground()
+    Box {
+        AppBackground()
 
-    if (allScannedCards.isEmpty()) {
-        EmptyState()
-    } else {
-        val sortedScannedCards = if (userLocation != null) {
-            viewModel.sortCardsByDistance(allScannedCards, userLocation)
-        }
-        else {
-            allScannedCards
-        }
-
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(all = 12.dp),
-            verticalArrangement = Arrangement.Top
+        Scaffold(
+            topBar = { DefaultAppBar(title = stringResource(id = R.string.dashboard)) },
+            backgroundColor = Color.Transparent,
         ) {
 
-            itemsIndexed(
-                items = sortedScannedCards,
-                key = { index, item -> item.hashCode() }
-            ) { index, item ->
-                val state = rememberDismissState(
-                    confirmStateChange = {
-                        if (it == DismissValue.DismissedToStart) {
-                            viewModel.deleteScannedCard(item)
-                        }
-                        true
-                    }
-                )
-                SwipeToDismiss(
-                    state = state,
-                    background = {
-                        val color = when (state.dismissDirection) {
-                            DismissDirection.StartToEnd -> Color.Transparent
-                            DismissDirection.EndToStart -> Color.Red
-                            null -> Color.Transparent
-                        }
+            if (allScannedCards.isEmpty()) {
+                EmptyState()
+            } else {
+                val sortedScannedCards = if (userLocation != null) {
+                    viewModel.sortCardsByDistance(allScannedCards, userLocation)
+                } else {
+                    allScannedCards
+                }
 
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(color)
-                                .padding(8.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Delete,
-                                contentDescription = "Delete",
-                                tint = Color.Gray,
-                                modifier = Modifier.align(Alignment.CenterEnd)
-                            )
-                        }
-                    },
-                    dismissContent = {
-                        ScannedCardItem(item)
-                    },
-                    directions = setOf(DismissDirection.EndToStart),
-                )
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(all = 20.dp),
+                    verticalArrangement = Arrangement.Top
+                ) {
+
+                    itemsIndexed(
+                        items = sortedScannedCards,
+                        key = { index, item -> item.hashCode() }
+                    ) { index, item ->
+                        val state = rememberDismissState(
+                            confirmStateChange = {
+                                if (it == DismissValue.DismissedToStart) {
+                                    viewModel.deleteScannedCard(item)
+                                }
+                                true
+                            }
+                        )
+                        SwipeToDismiss(
+                            state = state,
+                            background = {
+                                val color = when (state.dismissDirection) {
+                                    DismissDirection.StartToEnd -> Color.Transparent
+                                    DismissDirection.EndToStart -> Color.Red
+                                    null -> Color.Transparent
+                                }
+
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(color)
+                                        .padding(8.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Delete,
+                                        contentDescription = "Delete",
+                                        tint = Color.Gray,
+                                        modifier = Modifier.align(Alignment.CenterEnd)
+                                    )
+                                }
+                            },
+                            dismissContent = {
+                                ScannedCardItem(item)
+                            },
+                            directions = setOf(DismissDirection.EndToStart),
+                        )
+                    }
+                }
             }
         }
     }
+
 }
 
 @Preview
