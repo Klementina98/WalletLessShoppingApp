@@ -79,7 +79,7 @@ fun ScannedCardsList(viewModel: ScannedCardViewModel, locationManager: LocationM
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(all = 20.dp),
+                        .padding(all = 16.dp),
                     verticalArrangement = Arrangement.Top
                 ) {
 

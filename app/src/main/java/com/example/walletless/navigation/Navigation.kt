@@ -12,6 +12,7 @@ import androidx.navigation.navArgument
 import com.example.walletless.presentation.camera.CameraScan
 import com.example.walletless.presentation.loyaltyCard.LoyaltyCardViewModel
 import com.example.walletless.presentation.loyaltyCard.components.LoyaltyCardList
+import com.example.walletless.presentation.loyaltyCard.components.LoyaltyCardWrapper
 import com.example.walletless.presentation.scannedLoyaltyCard.LocationManager
 import com.example.walletless.presentation.scannedLoyaltyCard.ScannedCardViewModel
 import com.example.walletless.presentation.scannedLoyaltyCard.components.ScannedCardsList
@@ -38,7 +39,7 @@ fun Navigation(navController: NavHostController,
         composable(
             route = Screen.LoyaltyCardsScreen.route
         ) {
-            LoyaltyCardList(navController = navController, viewModel = loyaltyCardViewModel)
+            LoyaltyCardWrapper(navController = navController, viewModel = loyaltyCardViewModel)
         }
         composable(route = Screen.SettingsScreen.route) {
             SettingsContainer(context, onLanguageChanged)

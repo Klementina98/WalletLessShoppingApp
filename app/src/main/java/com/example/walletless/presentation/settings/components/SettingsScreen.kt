@@ -59,7 +59,7 @@ fun SettingsContainer(context: Context, onLanguageChanged: (Language) -> Unit) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(20.dp)
+                    .padding(16.dp)
             ) {
                 LanguageGroup(context,languageManager, onLanguageChanged)
                 Divider(modifier = Modifier.padding(vertical = 16.dp))

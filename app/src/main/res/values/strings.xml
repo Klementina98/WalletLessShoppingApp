@@ -56,4 +56,6 @@
     <string name="privacyPolicy">Information collected when using the application While using the WalletLess application, we collect and process certain information about you. For more information, please refer to our Privacy Policy.</string>
     <string name="start_scanning">Start scanning</string>
     <string name="empty_wallet">Your wallet seems to be empty.</string>
+    <string name="no_internet">Can not establish internet connection</string>
+    <string name="get_internet_connection">Get internet to check the loyalty cards</string>
 </resources>

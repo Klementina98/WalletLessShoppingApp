@@ -1,5 +1,6 @@
 package com.example.walletless.di
 
+import android.net.ConnectivityManager
 import com.example.walletless.data.data_source.local.ScannedCardsDao
 import com.example.walletless.data.data_source.local.loyaltyCard.LoyaltyCardLocalDataSource
 import com.example.walletless.data.data_source.local.loyaltyCard.LoyaltyCardLocalDataSourceImpl
