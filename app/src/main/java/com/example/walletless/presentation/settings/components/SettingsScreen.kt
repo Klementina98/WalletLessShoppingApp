@@ -40,10 +40,14 @@ import com.example.walletless.R
 import com.example.walletless.presentation.DefaultAppBar
 import com.example.walletless.presentation.loyaltyCard.components.AppBackground
 import com.example.walletless.presentation.settings.Language
+import com.example.walletless.presentation.settings.LanguageManager
 
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Composable
-fun SettingsContainer(context: Context, setLocale: (language: String, context: Context) -> Unit) {
+fun SettingsContainer(context: Context, onLanguageChanged: (Language) -> Unit) {
+
+    val languageManager = remember { LanguageManager }
+
 
     Box {
         AppBackground()
@@ -57,7 +61,7 @@ fun SettingsContainer(context: Context, setLocale: (language: String, context: C
                     .fillMaxSize()
                     .padding(20.dp)
             ) {
-                LanguageGroup(context, setLocale)
+                LanguageGroup(context,languageManager, onLanguageChanged)
                 Divider(modifier = Modifier.padding(vertical = 16.dp))
                 PrivatePolicyGroup()
                 Divider(modifier = Modifier.padding(vertical = 16.dp))
@@ -71,14 +75,19 @@ fun SettingsContainer(context: Context, setLocale: (language: String, context: C
 }
 
 @Composable
-fun LanguageGroup(context: Context, setLocale: (language: String, context: Context) -> Unit) {
-    val languageOptions = listOf(Language.English, Language.Macedonian)
-    val selectedLanguage by remember { mutableStateOf(Language.English) }
+fun LanguageGroup(
+    context: Context,
+    languageManager: LanguageManager,
+    onLanguageChanged: (Language) -> Unit
+) {
+    val languageOptions = Language.getLanguageOptions()
+    var selectedLanguage by remember { mutableStateOf<Language>(languageManager.getCurrentLanguage()) }
     var expanded by remember { mutableStateOf(false) }
 
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            text = stringResource(id = R.string.language), style = MaterialTheme.typography.h5
+            text = stringResource(id = R.string.language),
+            style = MaterialTheme.typography.h5
         )
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -118,8 +127,9 @@ fun LanguageGroup(context: Context, setLocale: (language: String, context: Conte
                         modifier = Modifier
                             .padding(16.dp)
                             .clickable(onClick = {
-                                setLocale(language.code, context)
+                                languageManager.setLanguage(context, language.code, true)
                                 expanded = false
+                                onLanguageChanged(language)
                             })
                     )
                 }
