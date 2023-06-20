@@ -2,6 +2,7 @@ package com.example.walletless.presentation.settings.components
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -36,6 +37,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.walletless.BuildConfig
 import com.example.walletless.R
 import com.example.walletless.presentation.DefaultAppBar
 import com.example.walletless.presentation.loyaltyCard.components.AppBackground
@@ -240,12 +242,12 @@ fun AppInfoGroup() {
             )
             SubGroup(
                 title = stringResource(id = R.string.systemVersion),
-                value = "1.0.0",
+                value = Build.VERSION.RELEASE,
                 icon = Icons.Filled.Info
             )
             SubGroup(
-                title = stringResource(id = R.string.lastUpdate),
-                value = "01.01.2023",
+                title = stringResource(id = R.string.version),
+                value = BuildConfig.VERSION_NAME,
                 icon = Icons.Filled.DateRange
             )
         }
