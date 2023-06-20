@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="SplashScreenTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- ...other theme attributes... -->
+        <item name="windowSplashScreenBackground">@color/background</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/teal_700</item>
+        <item name="windowSplashScreenAnimationDuration">1000</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/barcode_scanner</item>
+
+    </style>
+</resources>
