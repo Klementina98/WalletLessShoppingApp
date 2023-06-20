@@ -19,8 +19,6 @@ eapp/src/main/java/com/example/walletless/data/data_source/remote/scannedLoyalty
 yapp/src/main/java/com/example/walletless/data/data_source/remote/scannedLoyaltyCard/ScannedLoyaltyCardRemoteDataSource.kt,5/2/52b9d4b5c83161d6c21c8cf39a11efc414de5855
 ≠
 }app/src/main/java/com/example/walletless/data/data_source/remote/scannedLoyaltyCard/ScannedLoyaltyCardRemoteDataSourceImpl.kt,6/f/6fce2bbdfee18181a37d06f9aef8fd8335ed564a
-j
-:app/src/main/java/com/example/walletless/ui/theme/Theme.kt,5/d/5de74a6d77ef879335bb763fb2b3efb2482e913f
 i
 9app/src/main/java/com/example/walletless/ui/theme/Type.kt,6/6/660ee618f1a1cbb03aed18ef421f763b93ee4bc9
 ?
@@ -53,8 +51,6 @@ Uapp/src/main/java/com/example/walletless/presentation/loyaltyCard/LoyaltyCardSt
 Yapp/src/main/java/com/example/walletless/presentation/loyaltyCard/LoyaltyCardViewModel.kt,c/1/c143fea06f07c0ff268bc19d7fa748be675db96c
 ê
 `app/src/main/java/com/example/walletless/presentation/loyaltyCard/components/LoyaltyCardsList.kt,a/2/a255d7cf29e07f5c88eeff4064702f97630cb284
-q
-Aapp/src/main/java/com/example/walletless/WalletLessApplication.kt,0/c/0cb2997f0a4a728f374a6272941077ca682de33b
 @
 app/build.gradle,f/4/f4a01d6a4fcb971362ec00a83903fd3902f52164
 n
