@@ -29,28 +29,14 @@ A
 gradle.properties,2/a/2afbb999f001938c88fa43fc2ef52abf0f8213e4
 H
 app/google-services.json,f/d/fd8d34b142d02ec743a8efefefd2c097961666e9
-z
-Japp/src/main/java/com/example/walletless/navigation/BottomNavigationBar.kt,d/9/d9ab52c678d44312d262a20c6b47cebabefac102
-t
-Dapp/src/main/java/com/example/walletless/navigation/BottomNavItem.kt,2/1/21030f5b4f69062d1c424e9744ea0063099ad7ae
-‹
-[app/src/main/java/com/example/walletless/presentation/settings/components/SettingsScreen.kt,a/c/acbabbb776696540f9fa7e7d6d5d98677231965a
 
 _app/src/main/java/com/example/walletless/presentation/loyaltyCard/components/SearchComponent.kt,0/f/0fad3cd25feafcf7b1bcf56a8421d6a5125fd19e
 n
 >app/src/main/java/com/example/walletless/domain/LoayltyCard.kt,7/e/7e74e735fc20833cc36210ea9bc08b613fd47904
 x
 Happ/src/main/java/com/example/walletless/domain/LoyaltyCardRepository.kt,4/1/4180ef39ff901a87138b5eeefc391a4fa8e2d17a
-…
-Uapp/src/main/java/com/example/walletless/presentation/loyaltyCard/LoyaltyCardState.kt,4/2/42c18a4a5451be017606ec7f844af16fddb4fa4f
-‰
-Yapp/src/main/java/com/example/walletless/presentation/loyaltyCard/LoyaltyCardViewModel.kt,c/1/c143fea06f07c0ff268bc19d7fa748be675db96c
-
-`app/src/main/java/com/example/walletless/presentation/loyaltyCard/components/LoyaltyCardsList.kt,a/2/a255d7cf29e07f5c88eeff4064702f97630cb284
 n
 >app/src/main/java/com/example/walletless/domain/ScannedCard.kt,9/1/91d9fa38a5e465c5d06f9804b4e69643d9774f76
-q
-Aapp/src/main/java/com/example/walletless/navigation/Navigation.kt,1/0/10c5b3a36afd85a9ea832bcdb83bfe365a6c82e6
 <
 build.gradle,f/0/f07866736216be0ee2aba49e392191aeae700a35
 j
@@ -63,3 +49,7 @@ Aapp/src/main/java/com/example/walletless/presentation/AppTheme.kt,3/d/3d7c56f9
 ]app/src/main/java/com/example/walletless/presentation/loyaltyCard/components/AppBackground.kt,9/8/98e56ed5c1a7ca0268a870a341c57f33636e2d84
 @
 app/build.gradle,f/4/f4a01d6a4fcb971362ec00a83903fd3902f52164
+P
+ app/src/main/AndroidManifest.xml,8/c/8c55c3ccc257e5907959013f99656e4c8ec3903e
+m
+=app/src/main/java/com/example/walletless/navigation/Screen.kt,4/8/4849ad42e0d5786f50ef15cd6035d24dafac4382

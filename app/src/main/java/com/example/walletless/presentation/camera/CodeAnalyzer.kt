@@ -1,4 +1,4 @@
-package com.example.walletless.ui.theme
+package com.example.walletless.presentation.camera
 
 import android.graphics.ImageFormat
 import androidx.camera.core.ImageAnalysis
@@ -19,11 +19,7 @@ class CodeAnalyzer(
     private val onScanned: (String, String) -> Unit,
 ) : ImageAnalysis.Analyzer {
 
-    private val supportedImageFormats = listOf(
-        ImageFormat.YUV_420_888,
-        ImageFormat.YUV_422_888,
-        ImageFormat.YUV_444_888,
-    )
+    private val supportedImageFormats = listOf(ImageFormat.YUV_420_888)
 
     private val scope = CoroutineScope(Dispatchers.Default)
 
@@ -48,8 +44,11 @@ class CodeAnalyzer(
                             mapOf(
                                 DecodeHintType.POSSIBLE_FORMATS to arrayListOf(
                                     BarcodeFormat.CODE_128,
-                                    BarcodeFormat.QR_CODE,
                                     BarcodeFormat.CODE_39,
+                                    BarcodeFormat.CODE_93,
+                                    BarcodeFormat.PDF_417,
+                                    BarcodeFormat.DATA_MATRIX,
+                                    BarcodeFormat.ITF,
                                     BarcodeFormat.AZTEC,
                                     BarcodeFormat.EAN_13,
                                     BarcodeFormat.EAN_8

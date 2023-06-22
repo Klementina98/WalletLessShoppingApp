@@ -41,9 +41,14 @@ fun LoyaltyCardWrapper(navController: NavController, viewModel: LoyaltyCardViewM
                 when (loyaltyCardState) {
                     is LoyaltyCardState.Loading -> {
                         // Show CircularProgressBar
-                        CircularProgressIndicator(
-                            color = Color.Cyan
-                        )
+                        Box(
+                            modifier = Modifier.fillMaxSize(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            CircularProgressIndicator(
+                                color = Color.Cyan
+                            )
+                        }
                     }
                     is LoyaltyCardState.Success -> {
                         val loyaltyCards = (loyaltyCardState as LoyaltyCardState.Success).loyaltyCards
@@ -57,6 +62,4 @@ fun LoyaltyCardWrapper(navController: NavController, viewModel: LoyaltyCardViewM
             }
         }
     }
-
-
 }

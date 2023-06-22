@@ -15,6 +15,7 @@ import com.example.walletless.presentation.loyaltyCard.components.LoyaltyCardLis
 import com.example.walletless.presentation.loyaltyCard.components.LoyaltyCardWrapper
 import com.example.walletless.presentation.scannedLoyaltyCard.LocationManager
 import com.example.walletless.presentation.scannedLoyaltyCard.ScannedCardViewModel
+import com.example.walletless.presentation.scannedLoyaltyCard.components.ScannedCardSection
 import com.example.walletless.presentation.scannedLoyaltyCard.components.ScannedCardsList
 import com.example.walletless.presentation.settings.Language
 import com.example.walletless.presentation.settings.components.SettingsContainer
@@ -34,7 +35,7 @@ fun Navigation(navController: NavHostController,
         composable(
             route = Screen.ScannedLoyaltyCardsScreen.route,
         ) {
-            ScannedCardsList(viewModel = scannedLoyaltyCardViewModel, locationManager = locationManager)
+            ScannedCardSection(viewModel = scannedLoyaltyCardViewModel, locationManager = locationManager)
         }
         composable(
             route = Screen.LoyaltyCardsScreen.route

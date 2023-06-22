@@ -47,7 +47,7 @@ fun LoyaltyCardList(navController: NavController, loyaltyCards: List<LoyaltyCard
             }
         }
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize().padding(bottom = 50.dp),
             verticalArrangement = Arrangement.Top
         ) {
             itemsIndexed(filteredLoyaltyCards) { _, item ->

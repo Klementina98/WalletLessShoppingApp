@@ -19,12 +19,10 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 fun BottomNavigationBar(
     items: List<BottomNavItem>,
     navController: NavController,
-    modifier: Modifier = Modifier,
     onItemClick: (BottomNavItem) -> Unit
 ) {
     val backStackEntry = navController.currentBackStackEntryAsState()
     BottomNavigation(
-        modifier = modifier,
         backgroundColor = Color.DarkGray,
         elevation = 5.dp
     ) {

@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.walletless.domain.LoyaltyCardRepository
 import com.example.walletless.domain.ScannedCard
 import com.example.walletless.domain.ScannedCardRepository
+import com.example.walletless.presentation.loyaltyCard.LoyaltyCardState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,27 +26,27 @@ class ScannedCardViewModel @Inject constructor(
     private val _scannedLoyaltyCards = MutableStateFlow(emptyList<ScannedCard>())
     val scannedLoyaltyCards: StateFlow<List<ScannedCard>> = _scannedLoyaltyCards
 
+    private val _scannedCardState = MutableStateFlow<ScannedCardState>(ScannedCardState.Loading)
+    val scannedCardState: StateFlow<ScannedCardState> = _scannedCardState
+
     init {
         observeUserLocation()
     }
-
     private fun observeUserLocation() {
         viewModelScope.launch {
             locationManager.userLocation
                 .collect { location ->
-                    // Perform sorting logic here based on the new location
-                    // For example:
                     getAllScannedLoyaltyCards(location)
                 }
         }
     }
 
-
     private suspend fun getAllScannedLoyaltyCards(userLocation: Location?) {
         scannedCardsRepository.getScannedCards()
             .collect { scannedLoyaltyCards ->
                 val sortedCards = sortCardsByDistance(scannedLoyaltyCards, userLocation)
-                _scannedLoyaltyCards.value = sortedCards
+                _scannedCardState.value = ScannedCardState.Success(sortedCards)
+               // _scannedLoyaltyCards.value = sortedCards
             }
     }
 

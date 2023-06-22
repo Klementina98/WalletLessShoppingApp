@@ -154,7 +154,7 @@ fun PrivatePolicyGroup() {
         SettingsSection(
             icon = Icons.Filled.Info,
             eventName = R.string.termsAndConditions,
-            action = "https://example.com/privacy-policy"
+            action = "https://walletlessapp.com/"
         )
     }
 
