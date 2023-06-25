@@ -23,8 +23,6 @@ class ScannedCardViewModel @Inject constructor(
     private val loyaltyCardsRepository: LoyaltyCardRepository,
     private val locationManager: LocationManager
 ) : ViewModel() {
-    private val _scannedLoyaltyCards = MutableStateFlow(emptyList<ScannedCard>())
-    val scannedLoyaltyCards: StateFlow<List<ScannedCard>> = _scannedLoyaltyCards
 
     private val _scannedCardState = MutableStateFlow<ScannedCardState>(ScannedCardState.Loading)
     val scannedCardState: StateFlow<ScannedCardState> = _scannedCardState
@@ -44,11 +42,15 @@ class ScannedCardViewModel @Inject constructor(
     private suspend fun getAllScannedLoyaltyCards(userLocation: Location?) {
         scannedCardsRepository.getScannedCards()
             .collect { scannedLoyaltyCards ->
-                val sortedCards = sortCardsByDistance(scannedLoyaltyCards, userLocation)
-                _scannedCardState.value = ScannedCardState.Success(sortedCards)
-               // _scannedLoyaltyCards.value = sortedCards
+                if (scannedLoyaltyCards.isNotEmpty()) {
+                    val sortedCards = sortCardsByDistance(scannedLoyaltyCards, userLocation)
+                    _scannedCardState.value = ScannedCardState.Success(sortedCards)
+                } else {
+                    _scannedCardState.value = ScannedCardState.Empty
+                }
             }
     }
+
 
     fun sortCardsByDistance(cards: List<ScannedCard>, userLocation: Location?): List<ScannedCard> {
         return if (userLocation != null) {

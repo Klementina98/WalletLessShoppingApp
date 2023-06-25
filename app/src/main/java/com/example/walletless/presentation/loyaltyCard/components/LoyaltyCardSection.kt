@@ -56,7 +56,8 @@ fun LoyaltyCardWrapper(navController: NavController, viewModel: LoyaltyCardViewM
                     }
                     is LoyaltyCardState.Error -> {
                         // Show Error Composable
-                        ErrorState()
+                        ErrorState{
+                            viewModel.refreshLoyaltyCards()}
                     }
                 }
             }

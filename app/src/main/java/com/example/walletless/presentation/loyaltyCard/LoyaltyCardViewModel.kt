@@ -24,6 +24,10 @@ class LoyaltyCardViewModel @Inject constructor(
     val loyaltyCardState: StateFlow<LoyaltyCardState> = _loyaltyCardState
 
     init {
+        refreshLoyaltyCards()
+    }
+
+    fun refreshLoyaltyCards() {
         viewModelScope.launch {
             try {
                 val hasInternetConnection = checkInternetConnection()

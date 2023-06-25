@@ -8,7 +8,7 @@ sealed class Language(val code: String) {
     }
 
     object Macedonian : Language("mk") {
-        override val displayName: String = "Macedonian"
+        override val displayName: String = "Македонски"
     }
 
     companion object {
