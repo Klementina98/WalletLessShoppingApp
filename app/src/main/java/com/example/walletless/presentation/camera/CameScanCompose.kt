@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
@@ -38,13 +39,12 @@ import androidx.core.content.ContextCompat
 import com.example.walletless.R
 
 @Composable
-fun CameraScan(navigateToDashboard: () -> Unit, onCompleteScan: (String, String) -> Unit){
+fun CameraScan(navigateToDashboard: () -> Unit, onCompleteScan: (String, BarcodeType) -> Unit){
+    // TODO: KGJ - Check if used!
     var codeText = remember {
         mutableStateOf("")
     }
-    var formatType = remember {
-        mutableStateOf("")
-    }
+
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val cameraProviderFuture = remember {
@@ -94,9 +94,8 @@ fun CameraScan(navigateToDashboard: () -> Unit, onCompleteScan: (String, String)
                         imageAnalysis.setAnalyzer(
                             ContextCompat.getMainExecutor(context),
                             CodeAnalyzer { code, format ->
-                                //create a function in the VM to pass this result
+                                // create a function in the VM to pass this result
                                 codeText.value = code
-                                formatType.value = format
                                 onCompleteScan(code, format)
                                 navigateToDashboard()
                             }
@@ -113,7 +112,9 @@ fun CameraScan(navigateToDashboard: () -> Unit, onCompleteScan: (String, String)
                         }
                         previewView
                     },
-                    modifier = Modifier.fillMaxSize()
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .rotate(180f)
                 )
 
                 Column(
@@ -130,13 +131,13 @@ fun CameraScan(navigateToDashboard: () -> Unit, onCompleteScan: (String, String)
                             .fillMaxWidth(),
                         textAlign = TextAlign.Center
                     )
-                    Image(
-                        painter = painterResource(id = R.drawable.barcode_scanner),
-                        contentDescription = "Barcode scanner",
-                        modifier = Modifier
-                            .size(600.dp),
-                        alignment = Alignment.Center,
-                    )
+//                    Image(
+//                        painter = painterResource(id = R.drawable.barcode_scanner),
+//                        contentDescription = "Barcode scanner",
+//                        modifier = Modifier
+//                            .size(600.dp),
+//                        alignment = Alignment.Center,
+//                    )
                 }
 
 

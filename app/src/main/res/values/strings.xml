@@ -58,4 +58,6 @@
     <string name="empty_wallet">Your wallet seems to be empty.</string>
     <string name="no_internet">Can not establish internet connection</string>
     <string name="get_internet_connection">Get internet to check the loyalty cards</string>
+    <string name="try_again">Try again</string>
+
 </resources>

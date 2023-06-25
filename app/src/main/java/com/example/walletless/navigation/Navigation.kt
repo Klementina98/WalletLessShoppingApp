@@ -9,6 +9,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.example.walletless.presentation.camera.BarcodeType
 import com.example.walletless.presentation.camera.CameraScan
 import com.example.walletless.presentation.loyaltyCard.LoyaltyCardViewModel
 import com.example.walletless.presentation.loyaltyCard.components.LoyaltyCardList
@@ -57,7 +58,7 @@ fun Navigation(navController: NavHostController,
             val navigateToDashboard = {
                 navController.navigate(Screen.ScannedLoyaltyCardsScreen.route)
             }
-            val saveCard: (code: String, format: String) -> Unit =  { code, format ->
+            val saveCard: (code: String, format: BarcodeType) -> Unit =  { code, format ->
                 scannedLoyaltyCardViewModel.saveScannedCard(cardId, code, format)
             }
             CameraScan(navigateToDashboard, saveCard)
