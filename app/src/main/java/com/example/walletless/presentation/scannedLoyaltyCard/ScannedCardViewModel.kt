@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.walletless.domain.LoyaltyCardRepository
 import com.example.walletless.domain.ScannedCard
 import com.example.walletless.domain.ScannedCardRepository
+import com.example.walletless.presentation.camera.BarcodeType
 import com.example.walletless.presentation.loyaltyCard.LoyaltyCardState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -97,7 +98,7 @@ class ScannedCardViewModel @Inject constructor(
         }
     }
 
-    fun saveScannedCard(cardId: String, code: String, format: String) {
+    fun saveScannedCard(cardId: String, code: String, format: BarcodeType) {
         viewModelScope.launch {
             loyaltyCardsRepository.getLoyaltyCardById(cardId = cardId)
                 .collect {

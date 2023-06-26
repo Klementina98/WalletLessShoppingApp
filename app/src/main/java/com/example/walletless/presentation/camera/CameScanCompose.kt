@@ -6,6 +6,7 @@ import android.util.Size
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
+import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
@@ -38,12 +39,9 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import com.example.walletless.R
 
+@ExperimentalGetImage
 @Composable
 fun CameraScan(navigateToDashboard: () -> Unit, onCompleteScan: (String, BarcodeType) -> Unit){
-    // TODO: KGJ - Check if used!
-    var codeText = remember {
-        mutableStateOf("")
-    }
 
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -74,48 +72,40 @@ fun CameraScan(navigateToDashboard: () -> Unit, onCompleteScan: (String, Barcode
 
         Box{
             if (hasCamPermission.value) {
-                AndroidView(
-                    factory = { context ->
-                        val previewView = PreviewView(context)
-                        val preview = Preview.Builder().build()
-                        val selector = CameraSelector.Builder()
-                            .requireLensFacing(CameraSelector.LENS_FACING_BACK)
-                            .build()
-                        preview.setSurfaceProvider(previewView.surfaceProvider)
-                        val imageAnalysis = ImageAnalysis.Builder()
-                            .setTargetResolution(
-                                Size(
-                                    previewView.width,
-                                    previewView.height
+                    AndroidView(
+                        factory = { context ->
+                            val previewView = PreviewView(context)
+                            val preview = Preview.Builder().build()
+                            val selector = CameraSelector.Builder()
+                                .requireLensFacing(CameraSelector.LENS_FACING_BACK)
+                                .build()
+                            preview.setSurfaceProvider(previewView.surfaceProvider)
+                            val imageAnalysis = ImageAnalysis.Builder()
+                                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                                .build()
+                            imageAnalysis.setAnalyzer(
+                                ContextCompat.getMainExecutor(context),
+                                CodeAnalyzer { code, format ->
+                                    onCompleteScan(code, format)
+                                    navigateToDashboard()
+                                }
+                            )
+                            try {
+                                cameraProviderFuture.get().bindToLifecycle(
+                                    lifecycleOwner,
+                                    selector,
+                                    preview,
+                                    imageAnalysis
                                 )
-                            )
-                            .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                            .build()
-                        imageAnalysis.setAnalyzer(
-                            ContextCompat.getMainExecutor(context),
-                            CodeAnalyzer { code, format ->
-                                // create a function in the VM to pass this result
-                                codeText.value = code
-                                onCompleteScan(code, format)
-                                navigateToDashboard()
+                            } catch (e: Exception) {
+                                e.printStackTrace()
                             }
-                        )
-                        try {
-                            cameraProviderFuture.get().bindToLifecycle(
-                                lifecycleOwner,
-                                selector,
-                                preview,
-                                imageAnalysis
-                            )
-                        } catch (e: Exception) {
-                            e.printStackTrace()
-                        }
-                        previewView
-                    },
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .rotate(180f)
-                )
+                            previewView
+                        },
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .rotate(180f)
+                    )
 
                 Column(
                     modifier = Modifier.fillMaxSize(),
