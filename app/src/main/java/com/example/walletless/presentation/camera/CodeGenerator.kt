@@ -60,7 +60,9 @@ fun CreateQRCode(scannedCard: ScannedCard) {
             painter = rememberQrBitmapPainter(content = scannedCard.scannedCode, typeOfCode = scannedCard.typeOfCode),
             contentDescription = scannedCard.scannedCode,
             contentScale = ContentScale.FillBounds,
-            modifier = Modifier.fillMaxWidth().wrapContentHeight()
+            modifier = Modifier
+                .fillMaxWidth()
+                .wrapContentHeight()
         )
 
         Text(
