@@ -62,7 +62,7 @@ fun ScannedCardSection(viewModel: ScannedCardViewModel, locationManager: Locatio
                         } else {
                             allScannedCards
                         }
-                        ScannedCardsList(sortedScannedCards){
+                        ScannedCardsList(sortedScannedCards) {
                             viewModel.deleteScannedCard(it)
                         }
                     }

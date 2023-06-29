@@ -1,6 +1,5 @@
-package com.example.walletless.presentation.scannedLoyaltyCard.components
-
-import androidx.compose.foundation.background
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,7 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
-import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
 import androidx.compose.material.Surface
@@ -26,23 +24,34 @@ import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
 import com.bumptech.glide.integration.compose.GlideImage
 import com.example.walletless.domain.ScannedCard
 import com.example.walletless.presentation.camera.CreateQRCode
+import com.example.walletless.presentation.scannedLoyaltyCard.components.RemoveConfirmationDialog
 
-@OptIn(ExperimentalMaterialApi::class, ExperimentalGlideComposeApi::class)
+
+@OptIn(ExperimentalGlideComposeApi::class,
+    ExperimentalFoundationApi::class
+)
 @Composable
-fun ScannedCardItem(scannedCard: ScannedCard) {
-    // State variable to keep track of whether the dialog is shown or not
+fun ScannedCardItem(
+    scannedCard: ScannedCard,
+    deleteScannedCard: (ScannedCard) -> Unit
+) {
     val showDialog = remember { mutableStateOf(false) }
+    val showRemoveConfirmation = remember { mutableStateOf(false) }
 
     Card(
         modifier = Modifier
             .padding(bottom = 20.dp)
-            .fillMaxWidth(),
+            .fillMaxWidth()
+            .combinedClickable(
+                onLongClick = {
+                    showRemoveConfirmation.value = true
+                },
+                onClick = {
+                    showDialog.value = true
+                }
+            ),
         shape = RoundedCornerShape(corner = CornerSize(8.dp)),
-        elevation = 8.dp,
-        onClick = {
-            // Set the state variable to show the dialog
-            showDialog.value = true
-        }
+        elevation = 8.dp
     ) {
         GlideImage(
             model = scannedCard.imageUrl,
@@ -51,14 +60,15 @@ fun ScannedCardItem(scannedCard: ScannedCard) {
             modifier = Modifier.fillMaxWidth()
         )
     }
-    // Dialog composable to show the QR code
+
+    // Dialog composable to show the QR code or remove confirmation
     if (showDialog.value) {
         Dialog(
             onDismissRequest = { showDialog.value = false },
             content = {
                 Surface(
                     shape = RoundedCornerShape(corner = CornerSize(8.dp)),
-                    color = Color.White.copy(alpha = 0.9f), // Set the desired background color with transparency
+                    color = Color.White.copy(alpha = 0.9f),
                     modifier = Modifier.padding(8.dp)
                 ) {
                     Row(
@@ -78,6 +88,17 @@ fun ScannedCardItem(scannedCard: ScannedCard) {
                     CreateQRCode(scannedCard)
                 }
             }
+        )
+    }
+
+    if (showRemoveConfirmation.value) {
+        RemoveConfirmationDialog(
+            scannedCard = scannedCard,
+            onConfirm = {
+                deleteScannedCard(scannedCard)
+                showRemoveConfirmation.value = false
+            },
+            onDismiss = { showRemoveConfirmation.value = false }
         )
     }
 }
