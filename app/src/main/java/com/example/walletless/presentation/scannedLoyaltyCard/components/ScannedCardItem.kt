@@ -18,10 +18,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
 import com.bumptech.glide.integration.compose.GlideImage
+import com.example.walletless.R
 import com.example.walletless.domain.ScannedCard
 import com.example.walletless.presentation.camera.CreateQRCode
 import com.example.walletless.presentation.scannedLoyaltyCard.components.RemoveConfirmationDialog
@@ -80,7 +82,7 @@ fun ScannedCardItem(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Close,
-                                contentDescription = "Close",
+                                contentDescription = stringResource(id = R.string.cancel),
                                 tint = Color.Black
                             )
                         }

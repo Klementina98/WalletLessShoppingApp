@@ -1,8 +1,4 @@
 
-j
-:app/src/main/java/com/example/walletless/ui/theme/Shape.kt,1/5/1501d61f2c15720c3d0f4dfebea51b244c74d501
-j
-:app/src/main/java/com/example/walletless/ui/theme/Color.kt,7/5/7515bdfdd04a2dbbf812516b69fec5abdb72183a
 S
 #.idea/sonarlint/issuestore/index.pb,9/f/9fe84ebb15faf917b7def6236dba604453cc61e0
 í
@@ -27,20 +23,14 @@ i
 mapp/src/main/java/com/example/walletless/data/data_source/local/loyaltyCard/LoyaltyCardLocalDataSourceImpl.kt,7/5/75a7062a059e5db385bd9e658a0891f94a98b9c6
 A
 gradle.properties,2/a/2afbb999f001938c88fa43fc2ef52abf0f8213e4
-H
-app/google-services.json,f/d/fd8d34b142d02ec743a8efefefd2c097961666e9
 è
 _app/src/main/java/com/example/walletless/presentation/loyaltyCard/components/SearchComponent.kt,0/f/0fad3cd25feafcf7b1bcf56a8421d6a5125fd19e
 x
 Happ/src/main/java/com/example/walletless/domain/LoyaltyCardRepository.kt,4/1/4180ef39ff901a87138b5eeefc391a4fa8e2d17a
 <
 build.gradle,f/0/f07866736216be0ee2aba49e392191aeae700a35
-j
-:app/src/main/java/com/example/walletless/ui/theme/Theme.kt,5/d/5de74a6d77ef879335bb763fb2b3efb2482e913f
 q
 Aapp/src/main/java/com/example/walletless/WalletLessApplication.kt,0/c/0cb2997f0a4a728f374a6272941077ca682de33b
-q
-Aapp/src/main/java/com/example/walletless/presentation/AppTheme.kt,3/d/3d7c56f94703da312c4f207b06531c90315874b9
 z
 Japp/src/main/java/com/example/walletless/navigation/BottomNavigationBar.kt,d/9/d9ab52c678d44312d262a20c6b47cebabefac102
 t
@@ -61,10 +51,6 @@ Uapp/src/main/java/com/example/walletless/presentation/loyaltyCard/LoyaltyCardSt
 Qapp/src/main/java/com/example/walletless/presentation/settings/LanguageManager.kt,c/7/c7b920226a5e4bb77a30df1a57f2c2033ab981c7
 í
 bapp/src/main/java/com/example/walletless/presentation/loyaltyCard/components/LoyaltyCardSection.kt,1/3/134de82f1e34f7fff64b7e4c56ef731de3bd84eb
-ç
-]app/src/main/java/com/example/walletless/presentation/loyaltyCard/components/AppBackground.kt,9/8/98e56ed5c1a7ca0268a870a341c57f33636e2d84
-ñ
-fapp/src/main/java/com/example/walletless/presentation/scannedLoyaltyCard/components/ScannedCardItem.kt,8/2/8201fc2c5afe1aac46f441813e97f8141d6cf860
 ô
 iapp/src/main/java/com/example/walletless/presentation/scannedLoyaltyCard/components/ScannedCardSection.kt,0/7/073e8a5e2f2b98b9ad7f09c8ad827df76bc37d79
 z
@@ -95,7 +81,5 @@ Aapp/src/main/java/com/example/walletless/navigation/Navigation.kt,1/0/10c5b3a3
 gapp/src/main/java/com/example/walletless/data/data_source/local/scannedLoyaltyCard/ScannedCardEntity.kt,a/c/aca353bbb92b3922cb606d608800f5dea5353928
 n
 >app/src/main/java/com/example/walletless/domain/ScannedCard.kt,9/1/91d9fa38a5e465c5d06f9804b4e69643d9774f76
-@
-app/build.gradle,f/4/f4a01d6a4fcb971362ec00a83903fd3902f52164
 |
 Lapp/src/main/java/com/example/walletless/presentation/camera/CodeAnalyzer.kt,a/d/adb24e506a92233b3aa132975da18f9054998661

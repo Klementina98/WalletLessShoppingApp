@@ -2,7 +2,6 @@ package com.example.walletless.di
 
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
-import com.google.firebase.firestore.FirebaseFirestore
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -15,6 +14,6 @@ object FirebaseModule {
     @Singleton
     @Provides
     fun provideFirebaseDataBaseInstance() : DatabaseReference{
-        return FirebaseDatabase.getInstance().getReference("Development")
+        return FirebaseDatabase.getInstance().getReference("MKD")
     }
 }
