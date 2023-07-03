@@ -9,11 +9,11 @@ plugins {
 }
 
 android {
-    namespace 'com.example.walletless'
+    namespace 'com.walletless.walletlessApp'
     compileSdk 33
 
     defaultConfig {
-        applicationId "com.example.walletless"
+        applicationId "com.walletless.walletlessApp"
         minSdk 24
         targetSdk 33
         versionCode 1

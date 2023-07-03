@@ -1,0 +1,19 @@
+package com.walletless.walletlessApp.di
+
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@InstallIn(SingletonComponent::class)
+@Module
+object FirebaseModule {
+    @Singleton
+    @Provides
+    fun provideFirebaseDataBaseInstance() : DatabaseReference{
+        return FirebaseDatabase.getInstance().getReference("MKD")
+    }
+}
