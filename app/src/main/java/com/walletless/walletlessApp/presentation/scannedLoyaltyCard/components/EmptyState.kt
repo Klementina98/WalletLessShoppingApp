@@ -2,6 +2,7 @@ package com.walletless.walletlessApp.presentation.scannedLoyaltyCard.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -26,11 +27,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import com.walletless.walletlessApp.R
+import com.walletless.walletlessApp.navigation.Screen
 
-@Preview
 @Composable
-fun EmptyState() {
+fun EmptyState(
+    navController: NavController,
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -38,10 +43,15 @@ fun EmptyState() {
             .padding(10.dp),
     ) {
         Card(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier
+                .fillMaxSize()
+                .clickable {
+                    navController.navigate(Screen.LoyaltyCardsScreen.route)
+                },
             shape = RoundedCornerShape(corner = CornerSize(30.dp)),
             elevation = 10.dp,
-        ) {
+
+            ) {
             Box(
                 modifier = Modifier
                     .background(

@@ -34,7 +34,10 @@ fun Navigation(navController: NavHostController,
         composable(
             route = Screen.ScannedLoyaltyCardsScreen.route,
         ) {
-            ScannedCardSection(viewModel = scannedLoyaltyCardViewModel, locationManager = locationManager)
+            ScannedCardSection(
+                viewModel = scannedLoyaltyCardViewModel,
+                locationManager = locationManager,
+                navController = navController)
         }
         composable(
             route = Screen.LoyaltyCardsScreen.route

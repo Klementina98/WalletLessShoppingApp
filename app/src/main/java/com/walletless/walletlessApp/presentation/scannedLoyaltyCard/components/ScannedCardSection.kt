@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavController
 import com.walletless.walletlessApp.R
 import com.walletless.walletlessApp.presentation.DefaultAppBar
 import com.walletless.walletlessApp.presentation.loyaltyCard.components.AppBackground
@@ -24,7 +25,9 @@ import com.walletless.walletlessApp.presentation.scannedLoyaltyCard.ScannedCardV
 
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Composable
-fun ScannedCardSection(viewModel: ScannedCardViewModel, locationManager: LocationManager) {
+fun ScannedCardSection(viewModel: ScannedCardViewModel,
+                       locationManager: LocationManager,
+                       navController: NavController,) {
     val scannedCardState by viewModel.scannedCardState.collectAsState()
     val userLocation by locationManager.userLocation.collectAsState()
 
@@ -53,7 +56,7 @@ fun ScannedCardSection(viewModel: ScannedCardViewModel, locationManager: Locatio
                     }
                     is ScannedCardState.Empty -> {
                         // Show EmptyState
-                        EmptyState()
+                        EmptyState(navController)
                     }
                     is ScannedCardState.Success -> {
                         val allScannedCards = (scannedCardState as ScannedCardState.Success).scannedCards
