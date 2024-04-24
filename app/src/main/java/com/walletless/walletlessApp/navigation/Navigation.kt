@@ -48,7 +48,8 @@ fun Navigation(navController: NavHostController,
             SettingsContainer(context, onLanguageChanged)
         }
 
-        composable(route = Screen.CameraScan.route + "/{loyaltyCardId}",
+        composable(
+            route = Screen.CameraScanRemoteLoyaltyCard.route + "/{loyaltyCardId}",
             arguments = listOf(
                 navArgument("loyaltyCardId") {
                     type = NavType.StringType
@@ -64,5 +65,24 @@ fun Navigation(navController: NavHostController,
             }
             CameraScan(navigateToDashboard, saveCard)
         }
+
+        composable(
+            route = Screen.CameraScanUnknownLoyaltyCard.route + "/{loyaltyCardName}",
+            arguments = listOf(
+                navArgument("loyaltyCardName") {
+                    type = NavType.StringType
+                    defaultValue = ""
+                }
+            )) { entry ->
+            val cardName =  entry.arguments?.getString("loyaltyCardName") ?: ""
+            val navigateToDashboard = {
+                navController.navigate(Screen.ScannedLoyaltyCardsScreen.route)
+            }
+            val saveCard: (code: String, format: BarcodeType) -> Unit =  { code, format ->
+                scannedLoyaltyCardViewModel.saveUnknownScannedCard(cardName, code, format)
+            }
+            CameraScan(navigateToDashboard, saveCard)
+        }
+
     }
 }

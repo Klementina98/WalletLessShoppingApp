@@ -59,7 +59,8 @@
     <string name="no_internet">Can not establish internet connection</string>
     <string name="get_internet_connection">Get internet to check the loyalty cards</string>
     <string name="try_again">Try again</string>
-    <string name="removeCard">Are you sure you want to removed the loyalty card?</string>
-
-
+    <string name="removeCard">Are you sure you want to remove the loyalty card?</string>
+    <string name="addNewCard">Can\'t find your card?\nAdd it yourself</string>
+    <string name="cardName">Card name</string>
+    <string name="enterCardName">Enter Card name</string>
 </resources>

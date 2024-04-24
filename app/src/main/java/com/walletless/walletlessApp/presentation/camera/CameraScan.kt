@@ -20,8 +20,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -45,6 +47,7 @@ fun CameraScan(navigateToDashboard: () -> Unit, onCompleteScan: (String, Barcode
     val cameraProviderFuture = remember {
         ProcessCameraProvider.getInstance(context)
     }
+
     var hasCamPermission = remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(
@@ -53,15 +56,21 @@ fun CameraScan(navigateToDashboard: () -> Unit, onCompleteScan: (String, Barcode
             ) == PackageManager.PERMISSION_GRANTED
         )
     }
+
+    // Define a flag to track if barcode processing is already in progress
+    var isProcessingBarcode by remember { mutableStateOf(false) }
+
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
         onResult = { granted ->
             hasCamPermission.value = granted
         }
     )
+
     LaunchedEffect(key1 = true) {
         launcher.launch(Manifest.permission.CAMERA)
     }
+
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -83,8 +92,12 @@ fun CameraScan(navigateToDashboard: () -> Unit, onCompleteScan: (String, Barcode
                         imageAnalysis.setAnalyzer(
                             ContextCompat.getMainExecutor(context),
                             CodeAnalyzer { code, format ->
-                                onCompleteScan(code, format)
-                                navigateToDashboard()
+                                // Check if barcode processing is already in progress
+                                if (!isProcessingBarcode) {
+                                    isProcessingBarcode = true
+                                    onCompleteScan(code, format)
+                                    navigateToDashboard()
+                                }
                             }
                         )
                         try {

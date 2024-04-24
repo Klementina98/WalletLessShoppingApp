@@ -29,26 +29,34 @@ import androidx.navigation.NavController
 import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
 import com.bumptech.glide.integration.compose.GlideImage
 import com.walletless.walletlessApp.domain.LoyaltyCard
-import com.walletless.walletlessApp.navigation.Screen
 
 @OptIn(ExperimentalMaterialApi::class, ExperimentalGlideComposeApi::class)
 @Composable
-fun LoyaltyCardItem(navController: NavController, loyaltyCard: LoyaltyCard) {
+fun LoyaltyCardItem(
+    navController: NavController,
+    loyaltyCard: LoyaltyCard,
+    onCLickAction: () -> Unit,
+) {
     navController.currentBackStackEntry?.arguments?.putParcelable("loyaltyCard", loyaltyCard)
     val uriHandler = LocalUriHandler.current
 
     Card(
-        modifier = Modifier.fillMaxWidth().padding(all = 6.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(all = 6.dp),
         shape = RoundedCornerShape(corner = CornerSize(10.dp)),
         elevation = 0.dp,
         backgroundColor = Color.Transparent.copy(alpha = 0.2f),
         onClick = {
-            navController.navigate("${Screen.CameraScan.route}/${loyaltyCard.id}")
+            onCLickAction()
         }
     ) {
         Box {
             Row(
-                modifier = Modifier.fillMaxSize().padding(all = 10.dp).padding(start = 5.dp),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(all = 10.dp)
+                    .padding(start = 5.dp),
                 horizontalArrangement = Arrangement.Start,
                 verticalAlignment = Alignment.CenterVertically
             ) {

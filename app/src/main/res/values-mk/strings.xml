@@ -61,7 +61,7 @@
     <string name="get_internet_connection">Приклучи се на интернет за да ги проверите картичките за лојалност</string>
     <string name="try_again">Пробај повторно</string>
     <string name="removeCard">Дали сте сигурни дека сакате да ја остраните лојалната картичка?</string>
-
-
-
+    <string name="addNewCard">Неможеш да ја најдеш својата картичка?\nДодај ја сам.</string>
+    <string name="cardName">Име на картичка</string>
+    <string name="enterCardName">Внеси име на картичка</string>
 </resources>

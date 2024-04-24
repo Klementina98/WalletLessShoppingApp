@@ -15,6 +15,7 @@ import java.lang.Math.atan2
 import java.lang.Math.cos
 import java.lang.Math.sin
 import java.lang.Math.sqrt
+import java.util.UUID
 import javax.inject.Inject
 
 @HiltViewModel
@@ -30,6 +31,7 @@ class ScannedCardViewModel @Inject constructor(
     init {
         observeUserLocation()
     }
+
     private fun observeUserLocation() {
         viewModelScope.launch {
             locationManager.userLocation
@@ -85,8 +87,8 @@ class ScannedCardViewModel @Inject constructor(
         val dLat = Math.toRadians(lat2 - lat1)
         val dLon = Math.toRadians(lon2 - lon1)
         val a = sin(dLat / 2) * sin(dLat / 2) +
-            cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) *
-            sin(dLon / 2) * sin(dLon / 2)
+                cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) *
+                sin(dLon / 2) * sin(dLon / 2)
         val c = 2 * atan2(sqrt(a), sqrt(1 - a))
         return earthRadius * c
     }
@@ -99,6 +101,8 @@ class ScannedCardViewModel @Inject constructor(
 
     fun saveScannedCard(cardId: String, code: String, format: BarcodeType) {
         viewModelScope.launch {
+            // here i will need to check if the cardId is generated from UUID or it's
+            // existing one from remote
             loyaltyCardsRepository.getLoyaltyCardById(cardId = cardId)
                 .collect {
                     var scannedCard = ScannedCard(
@@ -111,6 +115,21 @@ class ScannedCardViewModel @Inject constructor(
                     )
                     saveLoyaltyCardWithLocations(scannedCard)
                 }
+        }
+    }
+
+    fun saveUnknownScannedCard(cardName: String, code: String, format: BarcodeType) {
+        viewModelScope.launch {
+            saveLoyaltyCardWithLocations(
+                ScannedCard(
+                    cardId = UUID.randomUUID().toString(),
+                    name = cardName,
+                    imageUrl = "",
+                    locations = emptyList(),
+                    scannedCode = code,
+                    typeOfCode = format,
+                )
+            )
         }
     }
 
