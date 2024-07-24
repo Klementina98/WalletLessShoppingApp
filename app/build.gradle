@@ -125,7 +125,7 @@ dependencies {
     // Use this dependency to bundle the model with your app
     implementation 'com.google.mlkit:barcode-scanning:17.1.0'
     // Use this dependency to use the dynamically downloaded model in Google Play Services
-    implementation 'com.google.android.gms:play-services-mlkit-barcode-scanning:18.2.0'
+    implementation 'com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0'
 
     implementation "androidx.camera:camera-core:1.2.3"
     implementation 'androidx.camera:camera-core:1.3.0-beta01'

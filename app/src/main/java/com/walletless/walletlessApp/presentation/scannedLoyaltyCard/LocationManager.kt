@@ -74,8 +74,8 @@ class LocationManager(private val context: Context) {
             locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
 
             val locationCallback = object : LocationCallback() {
-                override fun onLocationResult(locationResult: LocationResult?) {
-                    locationResult?.lastLocation?.let { location ->
+                override fun onLocationResult(locationResult: LocationResult) {
+                    locationResult.lastLocation.let { location ->
                         // Handle the retrieved location
                         val latitude = location.latitude
                         val longitude = location.longitude
