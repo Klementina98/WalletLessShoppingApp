@@ -8,14 +8,19 @@ import com.walletless.walletlessApp.data.data_source.local.scannedLoyaltyCard.Sc
 import com.walletless.walletlessApp.data.data_source.remote.loyaltyCard.LoyaltyCardRemoteDataSource
 import com.walletless.walletlessApp.data.data_source.remote.loyaltyCard.LoyaltyCardRemoteDataSourceImpl
 import com.walletless.walletlessApp.data.repository.LoyaltyCardRepositoryImpl
+import com.walletless.walletlessApp.data.data_source.remote.story.StoryRemoteDataSource
+import com.walletless.walletlessApp.data.data_source.remote.story.StoryRemoteDataSourceImpl
 import com.walletless.walletlessApp.data.repository.ScannedCardRepositoryImpl
+import com.walletless.walletlessApp.data.repository.StoryRepositoryImpl
 import com.walletless.walletlessApp.domain.LoyaltyCardRepository
 import com.walletless.walletlessApp.domain.ScannedCardRepository
+import com.walletless.walletlessApp.domain.StoryRepository
 import com.google.firebase.database.DatabaseReference
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import javax.inject.Named
 import javax.inject.Singleton
 
 @InstallIn(SingletonComponent::class)
@@ -44,7 +49,7 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideLoyaltyCardsRemoteDataSource(
-        firebaseDB: DatabaseReference
+        @Named(CATALOGUE_REFERENCE) firebaseDB: DatabaseReference
     ) : LoyaltyCardRemoteDataSource {
         return LoyaltyCardRemoteDataSourceImpl(firebaseDB = firebaseDB)
     }
@@ -53,5 +58,19 @@ object RepositoryModule {
     @Singleton
     fun provideLoyaltyCardsLocalDataSource() : LoyaltyCardLocalDataSource {
         return LoyaltyCardLocalDataSourceImpl()
+    }
+
+    @Provides
+    @Singleton
+    fun provideStoryRemoteDataSource(
+        @Named(STORIES_REFERENCE) storiesDB: DatabaseReference
+    ): StoryRemoteDataSource {
+        return StoryRemoteDataSourceImpl(storiesDB)
+    }
+
+    @Provides
+    @Singleton
+    fun provideStoryRepository(remoteDataSource: StoryRemoteDataSource): StoryRepository {
+        return StoryRepositoryImpl(remoteDataSource)
     }
 }
