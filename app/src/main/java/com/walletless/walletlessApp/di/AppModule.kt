@@ -7,6 +7,8 @@ import com.bumptech.glide.Glide
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.bumptech.glide.request.RequestOptions
 import com.walletless.walletlessApp.R
+import com.walletless.walletlessApp.data.network.ConnectivityNetworkChecker
+import com.walletless.walletlessApp.domain.NetworkChecker
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -34,6 +36,12 @@ object AppModule {
     @Singleton
     fun provideContext(application: Application): Context {
         return application.applicationContext
+    }
+
+    @Provides
+    @Singleton
+    fun provideNetworkChecker(connectivityManager: ConnectivityManager): NetworkChecker {
+        return ConnectivityNetworkChecker(connectivityManager)
     }
 
     @Provides
