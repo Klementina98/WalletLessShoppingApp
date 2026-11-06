@@ -29,7 +29,6 @@ fun ScannedCardSection(viewModel: ScannedCardViewModel,
                        locationManager: LocationManager,
                        navController: NavController,) {
     val scannedCardState by viewModel.scannedCardState.collectAsState()
-    val userLocation by locationManager.userLocation.collectAsState()
 
 
     // Retrieve user location when the composable is first composed
@@ -59,13 +58,9 @@ fun ScannedCardSection(viewModel: ScannedCardViewModel,
                         EmptyState(navController)
                     }
                     is ScannedCardState.Success -> {
-                        val allScannedCards = (scannedCardState as ScannedCardState.Success).scannedCards
-                        val sortedScannedCards = if (userLocation != null) {
-                            viewModel.sortCardsByDistance(allScannedCards, userLocation)
-                        } else {
-                            allScannedCards
-                        }
-                        ScannedCardsList(sortedScannedCards) {
+                        // Cards are already sorted by distance in the ViewModel
+                        val scannedCards = (scannedCardState as ScannedCardState.Success).scannedCards
+                        ScannedCardsList(scannedCards) {
                             viewModel.deleteScannedCard(it)
                         }
                     }
