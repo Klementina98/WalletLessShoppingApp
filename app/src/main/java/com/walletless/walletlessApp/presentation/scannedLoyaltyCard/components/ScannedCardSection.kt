@@ -22,13 +22,17 @@ import com.walletless.walletlessApp.presentation.loyaltyCard.components.AppBackg
 import com.walletless.walletlessApp.presentation.scannedLoyaltyCard.LocationManager
 import com.walletless.walletlessApp.presentation.scannedLoyaltyCard.ScannedCardState
 import com.walletless.walletlessApp.presentation.scannedLoyaltyCard.ScannedCardViewModel
+import com.walletless.walletlessApp.presentation.stories.StoriesRow
+import com.walletless.walletlessApp.presentation.stories.StoriesViewModel
 
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
 @Composable
 fun ScannedCardSection(viewModel: ScannedCardViewModel,
+                       storiesViewModel: StoriesViewModel,
                        locationManager: LocationManager,
                        navController: NavController,) {
     val scannedCardState by viewModel.scannedCardState.collectAsState()
+    val storyItems by storiesViewModel.rowItems.collectAsState()
 
 
     // Retrieve user location when the composable is first composed
@@ -60,6 +64,12 @@ fun ScannedCardSection(viewModel: ScannedCardViewModel,
                     is ScannedCardState.Success -> {
                         // Cards are already sorted by distance in the ViewModel
                         val scannedCards = (scannedCardState as ScannedCardState.Success).scannedCards
+                        if (storyItems.isNotEmpty()) {
+                            StoriesRow(
+                                items = storyItems,
+                                onStoryClick = { /* the story viewer is added in the next step */ }
+                            )
+                        }
                         ScannedCardsList(scannedCards) {
                             viewModel.deleteScannedCard(it)
                         }
