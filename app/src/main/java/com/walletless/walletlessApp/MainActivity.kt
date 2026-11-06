@@ -1,10 +1,12 @@
 package com.walletless.walletlessApp
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.RequiresApi
 import androidx.compose.material.Scaffold
@@ -25,13 +27,25 @@ import com.walletless.walletlessApp.presentation.settings.LanguageManager
 import com.walletless.walletlessApp.ui.theme.WalletLessTheme
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.*
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     private val loyaltyCardViewModel: LoyaltyCardViewModel by viewModels()
     private val scannedLoyaltyCardViewModel: ScannedCardViewModel by viewModels()
-    private lateinit var locationManager: LocationManager
+
+    // Same singleton instance the ScannedCardViewModel observes (provided by Hilt).
+    @Inject
+    lateinit var locationManager: LocationManager
+
+    private val locationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { grants ->
+        if (grants.values.any { it }) {
+            locationManager.fetchUserLocation()
+        }
+    }
 
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
@@ -41,9 +55,16 @@ class MainActivity : ComponentActivity() {
 
         LanguageManager.initialize(this)
 
-        locationManager = LocationManager(this)
-
-        locationManager.requestLocationPermission()
+        if (locationManager.isLocationPermissionGranted()) {
+            locationManager.fetchUserLocation()
+        } else {
+            locationPermissionLauncher.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+                )
+            )
+        }
 
         setContent {
             WalletLessTheme {
@@ -91,16 +112,4 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
-
-    // handle request permission result
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-
-        locationManager.onRequestPermissionsResult(requestCode, permissions, grantResults)
-    }
-
 }
