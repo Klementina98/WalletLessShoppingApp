@@ -2,6 +2,7 @@ package com.walletless.walletlessApp.di
 
 import android.content.Context
 import androidx.room.Room
+import com.walletless.walletlessApp.data.data_source.local.ScannedCardLocationsCleanup
 import com.walletless.walletlessApp.data.data_source.local.ScannedCardsDao
 import dagger.Module
 import dagger.Provides
@@ -27,6 +28,8 @@ class DatabaseModule{
         WalletLessDatabase::class.java,
         "wallet_less_db")
         .fallbackToDestructiveMigration()
+        // Repairs orphaned and duplicated locations left by older app versions.
+        .addCallback(ScannedCardLocationsCleanup)
         .build()
 
 }
