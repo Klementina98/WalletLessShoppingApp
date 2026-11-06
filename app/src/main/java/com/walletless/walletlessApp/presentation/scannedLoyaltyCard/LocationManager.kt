@@ -1,103 +1,78 @@
 package com.walletless.walletlessApp.presentation.scannedLoyaltyCard
 
 import android.Manifest
-import android.app.Activity
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
-import android.location.Location
-import androidx.core.app.ActivityCompat
-import com.walletless.walletlessApp.common.Constants.LOCATION_PERMISSION_REQUEST_CODE
+import androidx.core.content.ContextCompat
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
 import com.google.android.gms.location.LocationServices
+import com.walletless.walletlessApp.domain.Location
+import com.walletless.walletlessApp.domain.UserLocationSource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-class LocationManager(private val context: Context) {
+/**
+ * Single, app-wide source of the user's location (provided as a Hilt singleton).
+ * It only checks permission and fetches updates; asking the user for the permission is done by
+ * the Activity, because a permission request needs an Activity and this class only holds the
+ * application context.
+ */
+class LocationManager(context: Context) : UserLocationSource {
 
-    private var fusedLocationClient: FusedLocationProviderClient =
-        LocationServices.getFusedLocationProviderClient(context)
+    private val appContext = context.applicationContext
+
+    private val fusedLocationClient: FusedLocationProviderClient =
+        LocationServices.getFusedLocationProviderClient(appContext)
 
     private val _userLocation = MutableStateFlow<Location?>(null)
-    val userLocation: StateFlow<Location?> = _userLocation
+    override val userLocation: StateFlow<Location?> = _userLocation
 
+    private var isRequestingUpdates = false
 
-    private fun isLocationPermissionGranted(): Boolean {
-        return ActivityCompat.checkSelfPermission(
-            context, Manifest.permission.ACCESS_FINE_LOCATION
-        ) == PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(
-            context, Manifest.permission.ACCESS_COARSE_LOCATION
-        ) == PackageManager.PERMISSION_GRANTED
-    }
-
-    fun requestLocationPermission() {
-        if (!isLocationPermissionGranted()) {
-            // request for permission
-            ActivityCompat.requestPermissions(
-                context as Activity, arrayOf(
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_FINE_LOCATION
-                ), LOCATION_PERMISSION_REQUEST_CODE
-            )
-        }
-        return
-    }
-
-    fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray,
-    ) {
-
-        if (requestCode == LOCATION_PERMISSION_REQUEST_CODE) {
-            if (grantResults.isNotEmpty() && (grantResults[0] == PackageManager.PERMISSION_GRANTED || grantResults[1] == PackageManager.PERMISSION_GRANTED)) {
-                // Location permission granted, you can now get the user's location
-                fetchUserLocation()
-                println("The user granted location permission")
-            } else {
-                // Location permission denied
-                // You can show a message to the user or handle the denial case
-                println("The user denied to grant location permission")
+    private val locationCallback = object : LocationCallback() {
+        override fun onLocationResult(locationResult: LocationResult) {
+            locationResult.lastLocation?.let { location ->
+                _userLocation.value = Location(
+                    latitude = location.latitude,
+                    longitude = location.longitude
+                )
             }
         }
     }
 
+    fun isLocationPermissionGranted(): Boolean {
+        return isGranted(Manifest.permission.ACCESS_FINE_LOCATION) ||
+                isGranted(Manifest.permission.ACCESS_COARSE_LOCATION)
+    }
+
+    private fun isGranted(permission: String): Boolean {
+        return ContextCompat.checkSelfPermission(appContext, permission) ==
+                PackageManager.PERMISSION_GRANTED
+    }
+
+    /**
+     * Starts receiving location updates if the permission is granted. Safe to call many times:
+     * only one update request is ever registered.
+     */
+    @SuppressLint("MissingPermission") // checked in isLocationPermissionGranted()
     fun fetchUserLocation() {
-        if (ActivityCompat.checkSelfPermission(
-                context,
-                Manifest.permission.ACCESS_FINE_LOCATION
-            ) == PackageManager.PERMISSION_GRANTED
-        ) {
-            val locationRequest = LocationRequest.create()
-            locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+        if (!isLocationPermissionGranted() || isRequestingUpdates) return
 
-            val locationCallback = object : LocationCallback() {
-                override fun onLocationResult(locationResult: LocationResult) {
-                    locationResult.lastLocation.let { location ->
-                        // Handle the retrieved location
-                        val latitude = location.latitude
-                        val longitude = location.longitude
-                        // Do something with the latitude and longitude
-                        println("Latitude: $latitude, Longitude: $longitude")
-                        // Update the userLocation flow with the new location
-                        _userLocation.value = location
-                    }
-                }
-            }
-            fusedLocationClient.requestLocationUpdates(
-                locationRequest,
-                locationCallback,
-                null
-            ).addOnFailureListener { exception: Exception ->
-                // Handle the exception
-                println("Failed to fetch location: ${exception.message}")
-            }
-        } else {
-            println("Location permission not granted")
-            requestLocationPermission()
+        isRequestingUpdates = true
+        val locationRequest = LocationRequest.create()
+        locationRequest.priority = LocationRequest.PRIORITY_HIGH_ACCURACY
+
+        fusedLocationClient.requestLocationUpdates(
+            locationRequest,
+            locationCallback,
+            null
+        ).addOnFailureListener {
+            // Allow a later call to try again.
+            isRequestingUpdates = false
         }
     }
 }
-

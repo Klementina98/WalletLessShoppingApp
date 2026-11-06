@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.walletless.walletlessApp.domain.LoyaltyCardRepository
 import com.walletless.walletlessApp.domain.ScannedCard
 import com.walletless.walletlessApp.domain.ScannedCardRepository
+import com.walletless.walletlessApp.domain.UserLocationSource
 import com.walletless.walletlessApp.domain.sortedByDistanceFrom
 import com.walletless.walletlessApp.presentation.camera.BarcodeType
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,7 +21,7 @@ import javax.inject.Inject
 class ScannedCardViewModel @Inject constructor(
     private val scannedCardsRepository: ScannedCardRepository,
     private val loyaltyCardsRepository: LoyaltyCardRepository,
-    private val locationManager: LocationManager
+    private val userLocationSource: UserLocationSource
 ) : ViewModel() {
 
     private val _scannedCardState = MutableStateFlow<ScannedCardState>(ScannedCardState.Loading)
@@ -36,7 +37,7 @@ class ScannedCardViewModel @Inject constructor(
         viewModelScope.launch {
             combine(
                 scannedCardsRepository.getScannedCards(),
-                locationManager.userLocation
+                userLocationSource.userLocation
             ) { scannedLoyaltyCards, userLocation ->
                 if (scannedLoyaltyCards.isEmpty()) {
                     ScannedCardState.Empty
