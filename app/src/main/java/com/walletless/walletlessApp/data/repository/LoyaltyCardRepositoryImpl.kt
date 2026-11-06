@@ -15,7 +15,7 @@ class LoyaltyCardRepositoryImpl @Inject constructor(
         return loyaltyCardRemoteDataSource.getLoyaltyCards().map { it.map { it.toDomainModel() } }
     }
 
-    override fun getLoyaltyCardById(cardId: String): Flow<LoyaltyCard> {
-        return loyaltyCardRemoteDataSource.getLoyaltyCardById(cardId).map { it!!.toDomainModel() }
+    override suspend fun getLoyaltyCardById(cardId: String): LoyaltyCard? {
+        return loyaltyCardRemoteDataSource.getLoyaltyCardById(cardId)?.toDomainModel()
     }
 }

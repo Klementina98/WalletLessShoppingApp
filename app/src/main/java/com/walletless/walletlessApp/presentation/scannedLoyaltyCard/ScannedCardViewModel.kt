@@ -8,6 +8,7 @@ import com.walletless.walletlessApp.domain.ScannedCardRepository
 import com.walletless.walletlessApp.domain.sortedByDistanceFrom
 import com.walletless.walletlessApp.presentation.camera.BarcodeType
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -63,18 +64,25 @@ class ScannedCardViewModel @Inject constructor(
         viewModelScope.launch {
             // here i will need to check if the cardId is generated from UUID or it's
             // existing one from remote
-            loyaltyCardsRepository.getLoyaltyCardById(cardId = cardId)
-                .collect {
-                    val scannedCard = ScannedCard(
-                        cardId = cardId,
-                        scannedCode = code,
-                        typeOfCode = format,
-                        name = it.name,
-                        imageUrl = it.imageUrl,
-                        locations = it.locations
-                    )
-                    saveLoyaltyCardWithLocations(scannedCard)
-                }
+            val loyaltyCard = try {
+                loyaltyCardsRepository.getLoyaltyCardById(cardId = cardId)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Lookup failed (e.g. no network or permission denied): nothing to save.
+                null
+            } ?: return@launch
+
+            saveLoyaltyCardWithLocations(
+                ScannedCard(
+                    cardId = cardId,
+                    scannedCode = code,
+                    typeOfCode = format,
+                    name = loyaltyCard.name,
+                    imageUrl = loyaltyCard.imageUrl,
+                    locations = loyaltyCard.locations
+                )
+            )
         }
     }
 
