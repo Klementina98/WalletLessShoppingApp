@@ -31,9 +31,9 @@ class SharedPreferencesSeenStoriesStoreInstrumentedTest {
 
     private fun store() = SharedPreferencesSeenStoriesStore(context, name)
 
-    private fun story(id: String, expiresAt: Long = 1_000L) = Story(
+    private fun story(id: String, expiresAt: Long = 1_000L, merchantId: String = "m1") = Story(
         id = id,
-        merchantId = "m1",
+        merchantId = merchantId,
         imageUrl = "https://cdn/$id.webp",
         startsAt = 0,
         expiresAt = expiresAt,
@@ -50,9 +50,9 @@ class SharedPreferencesSeenStoriesStoreInstrumentedTest {
         val first = store()
         first.markSeen(story("a"))
         first.markSeen(story("b"))
-        assertEquals(setOf("a", "b"), first.seenStoryIds.value)
+        assertEquals(setOf("m1/a", "m1/b"), first.seenStoryIds.value)
 
-        assertEquals(setOf("a", "b"), store().seenStoryIds.value)
+        assertEquals(setOf("m1/a", "m1/b"), store().seenStoryIds.value)
     }
 
     @Test
@@ -61,8 +61,8 @@ class SharedPreferencesSeenStoriesStoreInstrumentedTest {
         store.markSeen(story("a"))
         store.markSeen(story("a"))
 
-        assertEquals(setOf("a"), store.seenStoryIds.value)
-        assertEquals(setOf("a"), store().seenStoryIds.value)
+        assertEquals(setOf("m1/a"), store.seenStoryIds.value)
+        assertEquals(setOf("m1/a"), store().seenStoryIds.value)
     }
 
     @Test
@@ -70,7 +70,7 @@ class SharedPreferencesSeenStoriesStoreInstrumentedTest {
         val store = store()
         store.markSeen(story("weird:id:1"))
 
-        assertEquals(setOf("weird:id:1"), store().seenStoryIds.value)
+        assertEquals(setOf("m1/weird:id:1"), store().seenStoryIds.value)
     }
 
     @Test
@@ -82,8 +82,8 @@ class SharedPreferencesSeenStoriesStoreInstrumentedTest {
 
         store.removeExpired(now = 1_000)
 
-        assertEquals(setOf("live"), store.seenStoryIds.value)
-        assertEquals(setOf("live"), store().seenStoryIds.value)
+        assertEquals(setOf("m1/live"), store.seenStoryIds.value)
+        assertEquals(setOf("m1/live"), store().seenStoryIds.value)
     }
 
     @Test
@@ -93,5 +93,14 @@ class SharedPreferencesSeenStoriesStoreInstrumentedTest {
             .commit()
 
         assertEquals(setOf("good"), store().seenStoryIds.value)
+    }
+
+    @Test
+    fun sameStoryIdOfDifferentMerchants_areStoredSeparately() {
+        val store = store()
+        store.markSeen(story("-test-1", merchantId = "m1"))
+
+        assertEquals(setOf("m1/-test-1"), store.seenStoryIds.value)
+        assertEquals(setOf("m1/-test-1"), store().seenStoryIds.value)
     }
 }

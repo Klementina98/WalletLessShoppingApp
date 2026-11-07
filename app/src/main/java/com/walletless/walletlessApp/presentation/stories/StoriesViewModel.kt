@@ -98,7 +98,7 @@ class StoriesViewModel @Inject constructor(
                 val active = stories[card.cardId]?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
                 val item = StoryRowItem(
                     merchant = MerchantStories(card.cardId, card.name, card.imageUrl, active),
-                    hasUnseen = active.any { it.id !in seen },
+                    hasUnseen = active.any { it.seenKey !in seen },
                     startIndex = firstUnseenIndex(active, seen)
                 )
                 item to distanceTo(card, userLatitude, userLongitude)

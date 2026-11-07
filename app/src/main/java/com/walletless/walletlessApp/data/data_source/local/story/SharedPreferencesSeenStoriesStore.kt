@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Keeps the seen stories in SharedPreferences as "expiresAt:storyId" entries. Nothing here is
+ * Keeps the seen stories in SharedPreferences as "expiresAt:seenKey" entries (see [Story.seenKey]). Nothing here is
  * sent anywhere. Room is deliberately not used: a new table would need a schema version bump,
  * and the database is set to wipe itself when the version changes without a migration.
  */
@@ -36,8 +36,8 @@ class SharedPreferencesSeenStoriesStore(
 
     @Synchronized
     override fun markSeen(story: Story) {
-        if (expiryByStoryId.containsKey(story.id)) return
-        expiryByStoryId[story.id] = story.expiresAt
+        if (expiryByStoryId.containsKey(story.seenKey)) return
+        expiryByStoryId[story.seenKey] = story.expiresAt
         persistAndPublish()
     }
 

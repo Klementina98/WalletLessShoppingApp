@@ -51,7 +51,7 @@ class StoriesViewModelTest {
         var removeExpiredCalls = 0
 
         override fun markSeen(story: Story) {
-            seen.value = seen.value + story.id
+            seen.value = seen.value + story.seenKey
         }
 
         override fun removeExpired(now: Long) {
@@ -190,8 +190,27 @@ class StoriesViewModelTest {
 
         viewModel.onStorySeen(story("s1", "m1"))
 
-        assertEquals(setOf("s1"), seenStore.seenStoryIds.value)
+        assertEquals(setOf("m1/s1"), seenStore.seenStoryIds.value)
         assertFalse(viewModel.rowItems.value.single().hasUnseen)
+    }
+
+    @Test
+    fun sameStoryIdsUnderDifferentMerchants_areSeenIndependently() {
+        scannedRepository.cards.value = listOf(card("m1"), card("m2"), card("m3"))
+        for (merchant in listOf("m1", "m2", "m3")) {
+            storyRepository.stories[merchant] = listOf(story("-test-1", merchant), story("-test-2", merchant))
+        }
+        val viewModel = viewModel()
+
+        viewModel.onStorySeen(story("-test-1", "m1"))
+        viewModel.onStorySeen(story("-test-2", "m1"))
+
+        val byMerchant = viewModel.rowItems.value.associateBy { it.merchant.merchantId }
+        assertFalse(byMerchant.getValue("m1").hasUnseen)
+        assertTrue(byMerchant.getValue("m2").hasUnseen)
+        assertTrue(byMerchant.getValue("m3").hasUnseen)
+        assertEquals(0, byMerchant.getValue("m2").startIndex)
+        assertEquals(0, byMerchant.getValue("m3").startIndex)
     }
 
     @Test

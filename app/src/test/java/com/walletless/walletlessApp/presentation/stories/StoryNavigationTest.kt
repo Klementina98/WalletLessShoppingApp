@@ -52,22 +52,22 @@ class StoryNavigationTest {
         val stories = listOf(story("s1"), story("s2"), story("s3"))
 
         assertEquals(0, firstUnseenIndex(stories, emptySet()))
-        assertEquals(1, firstUnseenIndex(stories, setOf("s1")))
-        assertEquals(2, firstUnseenIndex(stories, setOf("s1", "s2")))
+        assertEquals(1, firstUnseenIndex(stories, setOf("m1/s1")))
+        assertEquals(2, firstUnseenIndex(stories, setOf("m1/s1", "m1/s2")))
     }
 
     @Test
     fun firstUnseenIndex_skipsOnlyTheLeadingSeenStories() {
         val stories = listOf(story("s1"), story("s2"), story("s3"))
 
-        assertEquals(0, firstUnseenIndex(stories, setOf("s2", "s3")))
+        assertEquals(0, firstUnseenIndex(stories, setOf("m1/s2", "m1/s3")))
     }
 
     @Test
     fun firstUnseenIndex_startsOverWhenEverythingWasSeen() {
         val stories = listOf(story("s1"), story("s2"))
 
-        assertEquals(0, firstUnseenIndex(stories, setOf("s1", "s2")))
+        assertEquals(0, firstUnseenIndex(stories, setOf("m1/s1", "m1/s2")))
     }
 
     @Test

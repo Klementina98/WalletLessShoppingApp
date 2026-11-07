@@ -20,4 +20,4 @@ fun indexAfterPrevious(current: Int): Int = (current - 1).coerceAtLeast(0)
 
 /** The viewer starts at the first story not seen yet, or at the beginning when all were seen. */
 fun firstUnseenIndex(stories: List<Story>, seen: Set<String>): Int =
-    stories.indexOfFirst { it.id !in seen }.coerceAtLeast(0)
+    stories.indexOfFirst { it.seenKey !in seen }.coerceAtLeast(0)
