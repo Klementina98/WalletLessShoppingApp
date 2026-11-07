@@ -9,7 +9,13 @@ data class Story(
     val expiresAt: Long,
     val order: Int,
     val linkUrl: String? = null
-)
+) {
+    /**
+     * Identifies this story in the seen state. The story id alone is not enough: ids are only
+     * unique inside one merchant's node, so two merchants can have a story with the same id.
+     */
+    val seenKey: String get() = "$merchantId/$id"
+}
 
 /** The active stories of one merchant, with what is needed to show the merchant itself. */
 data class MerchantStories(
