@@ -17,12 +17,14 @@ import com.walletless.walletlessApp.presentation.scannedLoyaltyCard.LocationMana
 import com.walletless.walletlessApp.presentation.scannedLoyaltyCard.ScannedCardViewModel
 import com.walletless.walletlessApp.presentation.scannedLoyaltyCard.components.ScannedCardSection
 import com.walletless.walletlessApp.presentation.settings.Language
+import com.walletless.walletlessApp.presentation.stories.StoriesViewModel
 import com.walletless.walletlessApp.presentation.settings.components.SettingsContainer
 
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 fun Navigation(navController: NavHostController,
                scannedLoyaltyCardViewModel: ScannedCardViewModel,
+               storiesViewModel: StoriesViewModel,
                loyaltyCardViewModel: LoyaltyCardViewModel,
                context: Context,
                locationManager: LocationManager,
@@ -36,6 +38,7 @@ fun Navigation(navController: NavHostController,
         ) {
             ScannedCardSection(
                 viewModel = scannedLoyaltyCardViewModel,
+                storiesViewModel = storiesViewModel,
                 locationManager = locationManager,
                 navController = navController)
         }

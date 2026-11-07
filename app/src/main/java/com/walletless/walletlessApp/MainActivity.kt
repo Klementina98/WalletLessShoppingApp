@@ -24,6 +24,7 @@ import com.walletless.walletlessApp.presentation.loyaltyCard.LoyaltyCardViewMode
 import com.walletless.walletlessApp.presentation.scannedLoyaltyCard.LocationManager
 import com.walletless.walletlessApp.presentation.scannedLoyaltyCard.ScannedCardViewModel
 import com.walletless.walletlessApp.presentation.settings.LanguageManager
+import com.walletless.walletlessApp.presentation.stories.StoriesViewModel
 import com.walletless.walletlessApp.ui.theme.WalletLessTheme
 import dagger.hilt.android.AndroidEntryPoint
 import java.util.*
@@ -34,6 +35,7 @@ class MainActivity : ComponentActivity() {
 
     private val loyaltyCardViewModel: LoyaltyCardViewModel by viewModels()
     private val scannedLoyaltyCardViewModel: ScannedCardViewModel by viewModels()
+    private val storiesViewModel: StoriesViewModel by viewModels()
 
     // Same singleton instance the ScannedCardViewModel observes (provided by Hilt).
     @Inject
@@ -101,6 +103,7 @@ class MainActivity : ComponentActivity() {
                     Navigation(
                         navController = navController,
                         scannedLoyaltyCardViewModel = scannedLoyaltyCardViewModel,
+                        storiesViewModel = storiesViewModel,
                         loyaltyCardViewModel = loyaltyCardViewModel,
                         context = this,
                         locationManager = locationManager,
@@ -111,5 +114,11 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Picks up new stories when the app comes back to the foreground (cached for a few minutes).
+        storiesViewModel.refresh()
     }
 }

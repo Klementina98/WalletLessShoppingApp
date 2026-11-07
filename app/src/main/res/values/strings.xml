@@ -63,4 +63,6 @@
     <string name="addNewCard">Can\'t find your card?\nAdd it yourself</string>
     <string name="cardName">Card name</string>
     <string name="enterCardName">Enter Card name</string>
+    <string name="stories_of_merchant">Stories from %1$s</string>
+    <string name="stories_of_merchant_new">New stories from %1$s</string>
 </resources>
