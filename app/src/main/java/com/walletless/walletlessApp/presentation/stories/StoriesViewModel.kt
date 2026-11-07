@@ -25,7 +25,9 @@ import javax.inject.Inject
 /** One circle in the stories line: a merchant with its active stories. */
 data class StoryRowItem(
     val merchant: MerchantStories,
-    val hasUnseen: Boolean
+    val hasUnseen: Boolean,
+    /** Where the viewer starts: the first story not seen yet, or 0 when all were seen. */
+    val startIndex: Int = 0
 )
 
 @HiltViewModel
@@ -66,6 +68,11 @@ class StoriesViewModel @Inject constructor(
         refreshRequests.value += 1
     }
 
+    /** Called by the viewer when a story is shown; remembered on this device only. */
+    fun onStorySeen(story: Story) {
+        seenStoriesStore.markSeen(story)
+    }
+
     private suspend fun loadStories(merchantIds: Set<String>): Map<String, List<Story>> {
         if (merchantIds.isEmpty()) return emptyMap()
         val stories = try {
@@ -91,7 +98,8 @@ class StoriesViewModel @Inject constructor(
                 val active = stories[card.cardId]?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
                 val item = StoryRowItem(
                     merchant = MerchantStories(card.cardId, card.name, card.imageUrl, active),
-                    hasUnseen = active.any { it.id !in seen }
+                    hasUnseen = active.any { it.id !in seen },
+                    startIndex = firstUnseenIndex(active, seen)
                 )
                 item to distanceTo(card, userLatitude, userLongitude)
             }

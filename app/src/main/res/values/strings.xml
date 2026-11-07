@@ -65,4 +65,6 @@
     <string name="enterCardName">Enter Card name</string>
     <string name="stories_of_merchant">Stories from %1$s</string>
     <string name="stories_of_merchant_new">New stories from %1$s</string>
+    <string name="stories_close">Close</string>
+    <string name="stories_see_offer">See the offer</string>
 </resources>

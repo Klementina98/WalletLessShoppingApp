@@ -156,6 +156,45 @@ class StoriesViewModelTest {
     }
 
     @Test
+    fun startIndex_isTheFirstUnseenStory_andUpdatesAsStoriesAreSeen() {
+        scannedRepository.cards.value = listOf(card("m1"))
+        storyRepository.stories["m1"] = listOf(story("s1", "m1"), story("s2", "m1"), story("s3", "m1"))
+        val viewModel = viewModel()
+        assertEquals(0, viewModel.rowItems.value.single().startIndex)
+
+        seenStore.markSeen(story("s1", "m1"))
+        assertEquals(1, viewModel.rowItems.value.single().startIndex)
+
+        seenStore.markSeen(story("s2", "m1"))
+        assertEquals(2, viewModel.rowItems.value.single().startIndex)
+    }
+
+    @Test
+    fun startIndex_isZeroWhenEveryStoryWasSeen() {
+        scannedRepository.cards.value = listOf(card("m1"))
+        storyRepository.stories["m1"] = listOf(story("s1", "m1"), story("s2", "m1"))
+        val viewModel = viewModel()
+
+        seenStore.markSeen(story("s1", "m1"))
+        seenStore.markSeen(story("s2", "m1"))
+
+        assertEquals(0, viewModel.rowItems.value.single().startIndex)
+    }
+
+    @Test
+    fun onStorySeen_remembersTheStoryAndClearsTheUnseenRing() {
+        scannedRepository.cards.value = listOf(card("m1"))
+        storyRepository.stories["m1"] = listOf(story("s1", "m1"))
+        val viewModel = viewModel()
+        assertTrue(viewModel.rowItems.value.single().hasUnseen)
+
+        viewModel.onStorySeen(story("s1", "m1"))
+
+        assertEquals(setOf("s1"), seenStore.seenStoryIds.value)
+        assertFalse(viewModel.rowItems.value.single().hasUnseen)
+    }
+
+    @Test
     fun unseenMerchantsComeBeforeSeenOnes_evenWhenFarther() {
         locationSource.userLocation.value = Location(0.0, 0.0)
         scannedRepository.cards.value = listOf(

@@ -66,4 +66,6 @@
     <string name="enterCardName">Внеси име на картичка</string>
     <string name="stories_of_merchant">Приказни од %1$s</string>
     <string name="stories_of_merchant_new">Нови приказни од %1$s</string>
+    <string name="stories_close">Затвори</string>
+    <string name="stories_see_offer">Погледни ја понудата</string>
 </resources>
