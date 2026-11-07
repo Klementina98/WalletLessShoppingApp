@@ -1,0 +1,43 @@
+{
+  "REPLACE_WITH_MERCHANT_KEY_1": {
+    "-sample-active-1": {
+      "imageUrl": "https://picsum.photos/id/1011/540/960",
+      "startsAt": 0,
+      "expiresAt": 4102444800000,
+      "order": 0
+    },
+    "-sample-active-2-with-link": {
+      "imageUrl": "https://picsum.photos/id/1025/540/960",
+      "startsAt": 0,
+      "expiresAt": 4102444800000,
+      "order": 1,
+      "linkUrl": "https://example.com/offer"
+    },
+    "-sample-hidden-expired": {
+      "imageUrl": "https://picsum.photos/id/1035/540/960",
+      "startsAt": 0,
+      "expiresAt": 1000,
+      "order": 2
+    },
+    "-sample-hidden-not-started": {
+      "imageUrl": "https://picsum.photos/id/1043/540/960",
+      "startsAt": 4102444700000,
+      "expiresAt": 4102444800000,
+      "order": 3
+    },
+    "-sample-hidden-not-https": {
+      "imageUrl": "http://picsum.photos/id/1050/540/960",
+      "startsAt": 0,
+      "expiresAt": 4102444800000,
+      "order": 4
+    }
+  },
+  "REPLACE_WITH_MERCHANT_KEY_2": {
+    "-sample-active-1": {
+      "imageUrl": "https://picsum.photos/id/1062/540/960",
+      "startsAt": 0,
+      "expiresAt": 4102444800000,
+      "order": 0
+    }
+  }
+}

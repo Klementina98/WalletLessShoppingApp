@@ -14,9 +14,10 @@ An Android app that keeps your loyalty and shopping cards on your phone, so you 
 - **Scan a card:** camera scanning of QR codes and barcodes (QR, Code 128, Code 39, Code 93, Aztec, ITF, Data Matrix, PDF417, Codabar, EAN-13, EAN-8).
 - **Unknown cards:** add a card that isn't in the catalogue by name.
 - **Show a card:** the saved code is redrawn as a barcode or QR code for the checkout.
+- **Merchant stories (in progress):** merchants can advertise with Instagram-style stories shown in a line above the cards on the Dashboard, for merchants whose card you have scanned. Stories are added in the Firebase console for now. See [docs/stories-firebase-guide.md](docs/stories-firebase-guide.md) and [docs/merchant-stories-design.md](docs/merchant-stories-design.md).
 - **Settings:** language switch (English / Macedonian).
 
-Cards are stored on the device only (Room). The merchant catalogue is read from Firebase Realtime Database.
+Cards are stored on the device only (Room). The merchant catalogue and the stories are read from Firebase Realtime Database; which stories you have seen is remembered on the device only. The suggested database rules are in `firebase/database.rules.json` and are applied by hand in the Firebase console.
 
 ## Tech stack
 

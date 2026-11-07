@@ -1,6 +1,6 @@
 # Merchant stories: design
 
-Status: agreed scope, implementation not started.
+Status: in progress. Step 1 (data layer) is merged into the parent branch, step 2 (dashboard row) is in review, step 3 (viewer) is not started, and step 4 (Firebase guide, rules template, sample data) is in `docs/stories-firebase-guide.md`. See the rollout section.
 Parent branch: `feature/implementing-merchants-stories`
 
 ## Goal
