@@ -1,13 +1,13 @@
 {
   "rules": {
-    ".read": false,
-    ".write": false,
     "MKD": {
-      ".read": true
+      ".read": true,
+      ".write": false
     },
-    "stories": {
-      "MKD": {
-        ".read": true
+    "storyCollections": {
+      ".read": true,
+      "$merchantUid": {
+        ".write": "auth != null && auth.uid === $merchantUid"
       }
     }
   }

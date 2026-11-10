@@ -63,9 +63,10 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideStoryRemoteDataSource(
-        @Named(STORIES_REFERENCE) storiesDB: DatabaseReference
+        @Named(CATALOGUE_REFERENCE) catalogueDB: DatabaseReference,
+        @Named(STORY_COLLECTIONS_REFERENCE) storyCollectionsDB: DatabaseReference
     ): StoryRemoteDataSource {
-        return StoryRemoteDataSourceImpl(storiesDB)
+        return StoryRemoteDataSourceImpl(catalogueDB, storyCollectionsDB)
     }
 
     @Provides

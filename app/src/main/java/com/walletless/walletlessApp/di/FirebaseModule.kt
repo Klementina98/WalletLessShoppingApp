@@ -10,7 +10,7 @@ import javax.inject.Named
 import javax.inject.Singleton
 
 const val CATALOGUE_REFERENCE = "catalogue"
-const val STORIES_REFERENCE = "stories"
+const val STORY_COLLECTIONS_REFERENCE = "storyCollections"
 
 @InstallIn(SingletonComponent::class)
 @Module
@@ -24,11 +24,14 @@ object FirebaseModule {
         return FirebaseDatabase.getInstance().getReference("MKD")
     }
 
-    /** Merchant stories: `stories/MKD/{merchantId}/{storyId}`. Read-only for the app. */
+    /**
+     * Stories published with the WalletLessMerchant app: `storyCollections/{merchantUid}/stories/{storyId}`.
+     * Read-only for this app.
+     */
     @Singleton
     @Provides
-    @Named(STORIES_REFERENCE)
-    fun provideStoriesReference(): DatabaseReference {
-        return FirebaseDatabase.getInstance().getReference("stories/MKD")
+    @Named(STORY_COLLECTIONS_REFERENCE)
+    fun provideStoryCollectionsReference(): DatabaseReference {
+        return FirebaseDatabase.getInstance().getReference("storyCollections")
     }
 }
