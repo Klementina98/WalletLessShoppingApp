@@ -48,9 +48,8 @@ class StoryRepositoryImplTest {
     private fun story(
         imageUrl: String = "https://cdn.example.com/a.webp",
         startsAt: Long = 0L,
-        expiresAt: Long = 10_000L,
-        order: Int = 0
-    ) = StoryDTO(imageUrl, startsAt, expiresAt, order, null)
+        expiresAt: Long = 10_000L
+    ) = StoryDTO(imageUrl, startsAt / 1000.0, expiresAt / 1000.0, null) // test times are in millis
 
     private fun ids(result: Map<String, List<*>>, merchant: String) =
         (result[merchant] ?: emptyList<Any>()).map { (it as com.walletless.walletlessApp.domain.Story).id }
@@ -94,12 +93,12 @@ class StoryRepositoryImplTest {
     }
 
     @Test
-    fun storiesAreOrderedByOrderThenStartThenId() = runTest {
+    fun storiesAreOrderedByStartThenId() = runTest {
         remote.data["m1"] = listOf(
-            "c" to story(order = 2),
-            "b" to story(order = 1, startsAt = 5),
-            "a" to story(order = 1, startsAt = 5),
-            "first" to story(order = 1, startsAt = 1)
+            "c" to story(startsAt = 7),
+            "b" to story(startsAt = 5),
+            "a" to story(startsAt = 5),
+            "first" to story(startsAt = 1)
         )
 
         val result = repository().getStories(listOf("m1"))
@@ -109,7 +108,7 @@ class StoryRepositoryImplTest {
 
     @Test
     fun storiesPerMerchantAreCapped() = runTest {
-        remote.data["m1"] = (1..5).map { "s$it" to story(order = it) }
+        remote.data["m1"] = (1..5).map { "s$it" to story(startsAt = it.toLong()) }
 
         val result = repository(cap = 3).getStories(listOf("m1"))
 
