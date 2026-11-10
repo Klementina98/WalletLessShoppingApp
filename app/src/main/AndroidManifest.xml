@@ -8,6 +8,10 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- Scanning cards needs a camera. "true" keeps Google Play filtering as it was before: the
+         CAMERA permission already implied this feature as required. -->
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+
 
     <application
         android:name=".WalletLessApplication"

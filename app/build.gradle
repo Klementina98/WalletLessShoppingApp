@@ -38,6 +38,11 @@ android {
     kotlinOptions {
         jvmTarget = '17'
     }
+    lint {
+        // Lint flags Glide's NotificationTarget class (library code). The app never posts
+        // notifications, so it does not need the POST_NOTIFICATIONS permission.
+        disable 'NotificationPermission'
+    }
     buildFeatures {
         buildConfig true
         compose true
