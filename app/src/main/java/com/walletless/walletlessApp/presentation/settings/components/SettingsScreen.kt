@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -38,7 +39,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.walletless.walletlessApp.R
-import com.walletless.walletlessApp.presentation.DefaultAppBar
 import com.walletless.walletlessApp.presentation.loyaltyCard.components.AppBackground
 import com.walletless.walletlessApp.presentation.settings.Language
 import com.walletless.walletlessApp.presentation.settings.LanguageManager
@@ -55,12 +55,12 @@ fun SettingsContainer(context: Context, onLanguageChanged: (Language) -> Unit) {
         AppBackground()
 
         Scaffold(
-            topBar = { DefaultAppBar(title = stringResource(id = R.string.settings)) },
             backgroundColor = Color.Transparent,
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .statusBarsPadding()
                     .padding(16.dp)
             ) {
                 LanguageGroup(context,languageManager, onLanguageChanged)

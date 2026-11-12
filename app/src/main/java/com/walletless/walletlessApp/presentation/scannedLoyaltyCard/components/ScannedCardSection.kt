@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Scaffold
 import androidx.compose.runtime.Composable
@@ -17,7 +18,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import com.walletless.walletlessApp.R
-import com.walletless.walletlessApp.presentation.DefaultAppBar
 import com.walletless.walletlessApp.presentation.loyaltyCard.components.AppBackground
 import com.walletless.walletlessApp.presentation.scannedLoyaltyCard.LocationManager
 import com.walletless.walletlessApp.presentation.scannedLoyaltyCard.ScannedCardState
@@ -40,11 +40,10 @@ fun ScannedCardSection(viewModel: ScannedCardViewModel,
         AppBackground()
 
         Scaffold(
-            topBar = { DefaultAppBar(title = stringResource(id = R.string.dashboard)) },
             backgroundColor = Color.Transparent,
         ) {
             Column(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().statusBarsPadding(),
                 verticalArrangement = Arrangement.Top,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
