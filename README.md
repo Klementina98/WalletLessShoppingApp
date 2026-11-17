@@ -3,8 +3,8 @@
 An Android app that keeps your loyalty and shopping cards on your phone, so you don't have to carry them in a wallet. Scan a card once, and show its barcode at the checkout later. Cards are sorted by how close the nearest store is.
 
 - Package: `com.walletless.walletlessApp`
-- Version: 1.5 (code 12)
-- Android: minSdk 24, compileSdk / targetSdk 34
+- Version: 1.6 (code 13)
+- Android: minSdk 24, compileSdk / targetSdk 36
 - Languages: English and Macedonian
 
 ## Features
@@ -81,13 +81,37 @@ The merchant catalogue is read from the `MKD` node of the Firebase Realtime Data
 ./gradlew :app:assembleDebug            # build a debug APK
 ./gradlew :app:testDebugUnitTest        # unit tests (JVM, no device needed)
 ANDROID_SERIAL=<device> ./gradlew :app:connectedDebugAndroidTest   # instrumented tests
+./gradlew :app:lintRelease              # lint with the release rules (must report no errors)
+./gradlew :app:bundleRelease            # unsigned release bundle: app/build/outputs/bundle/release/app-release.aab
 ```
 
 - Unit tests cover the ViewModels, repositories and the distance sorting.
 - Instrumented tests run the Room DAO against an in-memory database and need an emulator or device. Set `ANDROID_SERIAL` when more than one device is connected.
 
-## Release signing
+## Release
 
+### Version and SDK
+- `versionCode` and `versionName` are in `app/build.gradle`. `versionCode` must be higher than every build ever uploaded to Google Play, so check the Play Console before bumping it.
+- Google Play requires new apps and updates to target a recent Android version (Android 16, API 36, since 31 August 2026), so `targetSdk` and `compileSdk` are 36. Android Gradle Plugin 8.5.2 warns that it was only tested up to API 34. The build works, and upgrading AGP, Gradle, Kotlin and Compose together is planned as its own change.
+- Merchant stories are developed on `feature/implementing-merchants-stories` and are not part of this release.
+
+### Backup
+Only the Room database (`wallet_less_db`: saved cards and their store locations) and the language preference are backed up to the user's Google Drive backup and moved to a new phone. The rules are in `app/src/main/res/xml/data_extraction_rules.xml` (Android 12 and newer) and `backup_rules.xml` (Android 11 and older). Keep the two files in sync, and update them if the database name or the preference name changes. Room uses a destructive migration, so a schema change needs a real migration before release.
+
+### Lint
+`lintRelease` must report no errors. `NotificationPermission` is switched off in `app/build.gradle` on purpose: it is raised by Glide's `NotificationTarget` class and the app never posts notifications.
+
+### Before uploading a release
+- [ ] `./gradlew :app:testDebugUnitTest :app:lintRelease :app:bundleRelease` succeed
+- [ ] `connectedDebugAndroidTest` passes on a device or emulator
+- [ ] Release build checked on a real device: scan a card, add an unknown card, location sorting, offline, language switch, delete a card
+- [ ] Screens checked on Android 15 or newer for content behind the status and navigation bars (targetSdk 36 draws edge to edge), the back gesture, and a tablet or foldable
+- [ ] Backup checked: add a card, `adb shell bmgr backupnow com.walletless.walletlessApp`, uninstall, reinstall, `adb shell bmgr restore com.walletless.walletlessApp`, the card is back
+- [ ] Bundle signed with the upload key (below), then uploaded to an internal or closed test track first
+- [ ] Play Console: privacy policy URL, Data safety form (precise location, camera, backup), permission declarations, content rating, store listing and release notes
+- [ ] After the release: merge the release branch into `develop` and `main`, and tag it (for example `v1.6`)
+
+### Signing
 - There is no signing configuration in Gradle. Release builds are signed through Android Studio (Build > Generate Signed Bundle / APK).
 - **Never commit keystores, certificates or passwords.** `.gitignore` excludes `*.jks`, `*.keystore`, `*.pem` and the `keystore private cert*` folder. Keep the keystore outside the repository (for example in an encrypted backup) and the password in a password manager.
 

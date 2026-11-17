@@ -1,7 +1,9 @@
 package com.walletless.walletlessApp.navigation
 
+import androidx.camera.core.ExperimentalGetImage
 import android.content.Context
 import android.os.Build
+import androidx.annotation.OptIn
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
@@ -19,6 +21,7 @@ import com.walletless.walletlessApp.presentation.scannedLoyaltyCard.components.S
 import com.walletless.walletlessApp.presentation.settings.Language
 import com.walletless.walletlessApp.presentation.settings.components.SettingsContainer
 
+@OptIn(ExperimentalGetImage::class) // CameraScan uses the experimental CameraX image API (AndroidX OptIn: the lint check does not accept kotlin.OptIn)
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 @Composable
 fun Navigation(navController: NavHostController,
