@@ -13,6 +13,7 @@
     <string name="locationPermission">Дозволата за локација е одбиена</string>
     <string name="locationPermissionDescription">Картичките нема да се сортираат!</string>
     <string name="search">Пребарувај</string>
+    <string name="website">Веб-страница</string>
     <string name="appConfiguration">Прилагодување за апликацијата</string>
     <string name="macedonian">Македонски</string>
     <string name="english">Англиски</string>

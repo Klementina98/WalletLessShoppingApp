@@ -13,6 +13,7 @@
     <string name="locationPermission">Location Permission Denied</string>
     <string name="locationPermissionDescription">Cards will not be sorted!</string>
     <string name="search">Search</string>
+    <string name="website">Website</string>
     <string name="appConfiguration">App Configuration</string>
     <string name="macedonian">Macedonian</string>
     <string name="english">English</string>

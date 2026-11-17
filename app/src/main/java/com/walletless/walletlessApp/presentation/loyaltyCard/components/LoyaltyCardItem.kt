@@ -1,18 +1,20 @@
 package com.walletless.walletlessApp.presentation.loyaltyCard.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Card
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.material.icons.Icons
@@ -24,10 +26,13 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.bumptech.glide.integration.compose.ExperimentalGlideComposeApi
 import com.bumptech.glide.integration.compose.GlideImage
+import com.walletless.walletlessApp.R
 import com.walletless.walletlessApp.domain.LoyaltyCard
 
 @OptIn(ExperimentalMaterialApi::class, ExperimentalGlideComposeApi::class)
@@ -76,18 +81,35 @@ fun LoyaltyCardItem(
                     modifier = Modifier.padding(16.dp)
                 )
             }
-            Box(
-                modifier = Modifier.align(Alignment.TopEnd)
-            ) {
-                IconButton(
-                    onClick = {
-                        uriHandler.openUri(loyaltyCard.websiteURL)
-                    }
+            val websiteUrl = normalizeWebsiteUrl(loyaltyCard.websiteURL)
+            if (websiteUrl != null) {
+                Row(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 6.dp, end = 8.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(Color.White.copy(alpha = 0.25f))
+                        .clickable(role = Role.Button) {
+                            try {
+                                uriHandler.openUri(websiteUrl)
+                            } catch (e: IllegalArgumentException) {
+                                // No browser available or malformed URI.
+                            }
+                        }
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
                         Icons.Filled.Link,
                         contentDescription = null,
-                        tint = Color.White
+                        tint = Color.White,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Text(
+                        text = stringResource(id = R.string.website),
+                        style = MaterialTheme.typography.body2,
+                        color = Color.White,
+                        modifier = Modifier.padding(start = 6.dp)
                     )
                 }
             }
